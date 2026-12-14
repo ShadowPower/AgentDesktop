@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AccountPassword" xml:space="preserve"><value>Windows account password</value></data>
+  <data name="AdminClientRequired" xml:space="preserve"><value>The desktop connection could not verify the local account, session or permission level.</value></data>
+  <data name="AdminInputBlocked" xml:space="preserve"><value>This window restricts standard input. Use the manager preview or an already elevated terminal. Secure desktops are unsupported.</value></data>
+  <data name="AdminRequired" xml:space="preserve"><value>Administrator permission is required for setup</value></data>
+  <data name="AdminStartFailed" xml:space="preserve"><value>Open Agent Desktop as administrator under the same Windows account.</value></data>
+  <data name="AdminTitle" xml:space="preserve"><value>Agent Desktop (Administrator)</value></data>
+  <data name="AllowInput" xml:space="preserve"><value>Allow input</value></data>
+  <data name="AllowInputHint" xml:space="preserve"><value>Enable mouse and keyboard in the preview. CLI access is independent.</value></data>
+  <data name="AudioUnavailable" xml:space="preserve"><value>Remote audio unavailable</value></data>
+  <data name="AwaitLogin" xml:space="preserve"><value>Sign in on the parent desktop.</value></data>
+  <data name="BusyHint" xml:space="preserve"><value>Finish or cancel the current operation first.</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="ChangePassword" xml:space="preserve"><value>Re-enter your Windows password</value></data>
+  <data name="ChildSession" xml:space="preserve"><value>Child {0}</value></data>
+  <data name="Clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="CommandHistory" xml:space="preserve"><value>Command history</value></data>
+  <data name="Confirm" xml:space="preserve"><value>Confirm</value></data>
+  <data name="Connect" xml:space="preserve"><value>Connect</value></data>
+  <data name="Connected" xml:space="preserve"><value>Connected</value></data>
+  <data name="ConnectionClosed" xml:space="preserve"><value>Disconnected</value></data>
+  <data name="ConnectionEnded" xml:space="preserve"><value>Disconnected. Reconnect to continue.</value></data>
+  <data name="ConnectionFailed" xml:space="preserve"><value>Connection failed</value></data>
+  <data name="ConnectionLost" xml:space="preserve"><value>Connection lost. Check Windows sign-in.</value></data>
+  <data name="DesktopDisconnected" xml:space="preserve"><value>Desktop disconnected</value></data>
+  <data name="DesktopOffline" xml:space="preserve"><value>Desktop offline</value></data>
+  <data name="Disabled" xml:space="preserve"><value>Disabled</value></data>
+  <data name="Disconnect" xml:space="preserve"><value>Disconnect</value></data>
+  <data name="Disconnected" xml:space="preserve"><value>Disconnected</value></data>
+  <data name="EmptyHistory" xml:space="preserve"><value>No commands yet</value></data>
+  <data name="Enable" xml:space="preserve"><value>Enable</value></data>
+  <data name="EnableCaption" xml:space="preserve"><value>Enable child sessions</value></data>
+  <data name="EnableFailed" xml:space="preserve"><value>Failed to enable child sessions.</value></data>
+  <data name="EnablePrompt" xml:space="preserve"><value>Enable child sessions on this computer?</value></data>
+  <data name="EnableSuccess" xml:space="preserve"><value>Enabled. Connect to start.</value></data>
+  <data name="EnableTitle" xml:space="preserve"><value>Enable Windows child sessions</value></data>
+  <data name="ErrorAgent" xml:space="preserve"><value>Invalid Agent command.</value></data>
+  <data name="ErrorBusy" xml:space="preserve"><value>Manager is not accepting agents.</value></data>
+  <data name="ErrorButton" xml:space="preserve"><value>Invalid mouse button.</value></data>
+  <data name="ErrorCapture" xml:space="preserve"><value>No desktop DC.</value></data>
+  <data name="ErrorChanged" xml:space="preserve"><value>Child session changed.</value></data>
+  <data name="ErrorChord" xml:space="preserve"><value>Use 1 to 8 keys.</value></data>
+  <data name="ErrorClosed" xml:space="preserve"><value>Manager closed the connection.</value></data>
+  <data name="ErrorColor" xml:space="preserve"><value>Use six RGB hex digits and a tolerance from 0 to 255.</value></data>
+  <data name="ErrorConnect" xml:space="preserve"><value>Connect a desktop in DesktopManager. Only one client can attach.</value></data>
+  <data name="ErrorCoordinates" xml:space="preserve"><value>Missing x or y.</value></data>
+  <data name="ErrorDestination" xml:space="preserve"><value>Missing destination.</value></data>
+  <data name="ErrorDisable" xml:space="preserve"><value>Child still exists.</value></data>
+  <data name="ErrorDisconnected" xml:space="preserve"><value>Manager disconnected.</value></data>
+  <data name="ErrorExists" xml:space="preserve"><value>Child already exists. Use --resume only for your disconnected session.</value></data>
+  <data name="ErrorExpired" xml:space="preserve"><value>Target expired. Inspect the current session again.</value></data>
+  <data name="ErrorFocus" xml:space="preserve"><value>Focus denied by Windows.</value></data>
+  <data name="ErrorForeground" xml:space="preserve"><value>Foreground process changed.</value></data>
+  <data name="ErrorHeldKey" xml:space="preserve"><value>A key is already down or repeated in this chord.</value></data>
+  <data name="ErrorHwnd" xml:space="preserve"><value>Missing hwnd</value></data>
+  <data name="ErrorIncomplete" xml:space="preserve"><value>Incomplete input. Check desktop and integrity level.</value></data>
+  <data name="ErrorInput" xml:space="preserve"><value>Empty input.</value></data>
+  <data name="ErrorJson" xml:space="preserve"><value>Expected a JSON request object.</value></data>
+  <data name="ErrorKey" xml:space="preserve"><value>Invalid Windows Forms key name.</value></data>
+  <data name="ErrorLength" xml:space="preserve"><value>Request too long.</value></data>
+  <data name="ErrorLogoff" xml:space="preserve"><value>Expected the ID of your disconnected child.</value></data>
+  <data name="ErrorMissingKeys" xml:space="preserve"><value>Missing keys.</value></data>
+  <data name="ErrorMoved" xml:space="preserve"><value>Target moved, changed or is obscured. Inspect again.</value></data>
+  <data name="ErrorNoWindow" xml:space="preserve"><value>No foreground window.</value></data>
+  <data name="ErrorNumber" xml:space="preserve"><value>Expected integer.</value></data>
+  <data name="ErrorOperation" xml:space="preserve"><value>Unknown operation.</value></data>
+  <data name="ErrorParent" xml:space="preserve"><value>Enable child sessions and run in the interactive parent session.</value></data>
+  <data name="ErrorPeer" xml:space="preserve"><value>Pipe peer is in the wrong session.</value></data>
+  <data name="ErrorProgram" xml:space="preserve"><value>Provide an .exe name or absolute path. Pass each argument separately.</value></data>
+  <data name="ErrorProgramElevation" xml:space="preserve"><value>This program requires administrator privileges. Agent Desktop cannot elevate this request.</value></data>
+  <data name="ErrorProgramMissing" xml:space="preserve"><value>Program not found on the child desktop. Check its name or use the absolute path to the .exe.</value></data>
+  <data name="ErrorRdp" xml:space="preserve"><value>RDP disconnected, reason {0}.</value></data>
+  <data name="ErrorStale" xml:space="preserve"><value>Stale session ID.</value></data>
+  <data name="ErrorStopped" xml:space="preserve"><value>Agent access stopped.</value></data>
+  <data name="ErrorSyntax" xml:space="preserve"><value>Invalid command. Run AgentDesktop.exe --help or help COMMAND.</value></data>
+  <data name="ErrorTarget" xml:space="preserve"><value>Click target process changed.</value></data>
+  <data name="ErrorTextLength" xml:space="preserve"><value>Provide 1 to 4096 UTF-16 code units.</value></data>
+  <data name="ErrorTimeout" xml:space="preserve"><value>Timed out waiting for Windows or the child process.</value></data>
+  <data name="ErrorUnavailable" xml:space="preserve"><value>The previous child is no longer available for reconnect.</value></data>
+  <data name="ErrorUnexpected" xml:space="preserve"><value>Unexpected child session.</value></data>
+  <data name="ErrorWait" xml:space="preserve"><value>Specify a process name and 0..10000 ms.</value></data>
+  <data name="ErrorWaitTimeout" xml:space="preserve"><value>Foreground application did not match.</value></data>
+  <data name="ErrorWindow" xml:space="preserve"><value>Window unavailable. Run windows again.</value></data>
+  <data name="ErrorWorkerExit" xml:space="preserve"><value>Worker exited.</value></data>
+  <data name="Failure" xml:space="preserve"><value>Failed</value></data>
+  <data name="ForegroundApp" xml:space="preserve"><value>App {0}</value></data>
+  <data name="HelpAttachBody" xml:space="preserve"><value>Keep one local connection to avoid starting a process for every action. Connect in the manager first. Each privilege level admits one client at a time. EOF releases the client and leaves the desktop running.</value></data>
+  <data name="HelpAttachTitle" xml:space="preserve"><value>Open a JSON Lines client</value></data>
+  <data name="HelpAudioBody" xml:space="preserve"><value>No argument returns name, remote and muted. Use mute or unmute. Only a recognized remote endpoint belonging to the child may be changed.</value></data>
+  <data name="HelpAudioTitle" xml:space="preserve"><value>Query or mute redirected audio</value></data>
+  <data name="HelpClickBody" xml:space="preserve"><value>Move to a point and send left button down and up.</value></data>
+  <data name="HelpClickIdBody" xml:space="preserve"><value>Use a non-null id from the latest tree, find or observe. Checks name, bounds, visibility and hit target again. Stale or obscured targets fail.</value></data>
+  <data name="HelpClickIdTitle" xml:space="preserve"><value>Click a verified element</value></data>
+  <data name="HelpClickTitle" xml:space="preserve"><value>Left click</value></data>
+  <data name="HelpColors" xml:space="preserve"><value>RRGGBB has six hexadecimal digits without #. TOLERANCE is the maximum absolute difference per channel, 0 to 255, default 0.</value></data>
+  <data name="HelpCoordinates" xml:space="preserve"><value>Use the physical pixels of the original PNG. Origin (0,0) is the top left. 0 ≤ X &lt; width, 0 ≤ Y &lt; height.</value></data>
+  <data name="HelpDisableBody" xml:space="preserve"><value>Administrator required. Make sure no users still need the feature. Does not sign out sessions automatically.</value></data>
+  <data name="HelpDisableTitle" xml:space="preserve"><value>Disable Windows child sessions</value></data>
+  <data name="HelpDoubleBody" xml:space="preserve"><value>Send two quick left clicks at the same location.</value></data>
+  <data name="HelpDoubleTitle" xml:space="preserve"><value>Double-click</value></data>
+  <data name="HelpDragBody" xml:space="preserve"><value>Hold left, move in 16 steps to the end and release. Both endpoints must be on screen.</value></data>
+  <data name="HelpDragTitle" xml:space="preserve"><value>Drag with left button</value></data>
+  <data name="HelpEnableBody" xml:space="preserve"><value>Administrator required for setup. Windows may prompt for authentication until next sign-in.</value></data>
+  <data name="HelpEnableTitle" xml:space="preserve"><value>Enable Windows child sessions</value></data>
+  <data name="HelpExamples" xml:space="preserve"><value>Examples</value></data>
+  <data name="HelpExitCodes" xml:space="preserve"><value>Redirected output uses UTF-8 JSON. Exit 0 on success, 1 for local errors on stderr, 2 for rejected single requests on stdout. Streams report each result via ok. Verify the effect before repeating an action.</value></data>
+  <data name="HelpFindBody" xml:space="preserve"><value>Case-insensitive substring match on UIA names. Defaults to the active window. Add desktop to search all. Check role and name for ambiguity.</value></data>
+  <data name="HelpFindColorBody" xml:space="preserve"><value>Search the full screen or supply tolerance followed by the top left, width and height in pixels. The region must fit on screen. Results include count, bounds [left,top,right,bottom) and the matching pixel nearest their center. No matches returns count=0 and null coordinates. Multiple objects can share a color. Check the PNG before clicking.</value></data>
+  <data name="HelpFindColorTitle" xml:space="preserve"><value>Locate a color in the screen or a region</value></data>
+  <data name="HelpFindTitle" xml:space="preserve"><value>Find elements by name</value></data>
+  <data name="HelpFocusBody" xml:space="preserve"><value>Use a decimal hwnd from windows. Restores minimized windows. Returns an error if Windows prevents foreground activation.</value></data>
+  <data name="HelpFocusTitle" xml:space="preserve"><value>Activate a window</value></data>
+  <data name="HelpFullscreen" xml:space="preserve"><value>For a canvas or game, try screenshot, find-color and wait-pixel, then move-by or scan. Prefer borderless fullscreen. Exclusive rendering, protected surfaces or raw input can limit capture or input. Verify the effect on screen.</value></data>
+  <data name="HelpGuards" xml:space="preserve"><value>Connect in Agent Desktop first. Optional trailing --session and --pid check the child ID and foreground PID from info. Use either SESSION or --session. On mismatch, inspect again. For input_restricted use the preview or an already elevated console.</value></data>
+  <data name="HelpHoldBody" xml:space="preserve"><value>Send virtual keys in order, wait 1 to 10000 ms, then release in reverse order. The foreground PID is monitored. Do not include keys already held. Use keydown and keyup to interleave other actions.</value></data>
+  <data name="HelpHoldTitle" xml:space="preserve"><value>Hold keys for a duration</value></data>
+  <data name="HelpHotkeyBody" xml:space="preserve"><value>Alias for key. Up to eight keys per chord. Use separate calls for consecutive chords.</value></data>
+  <data name="HelpHotkeyTitle" xml:space="preserve"><value>Send a shortcut</value></data>
+  <data name="HelpIndex" xml:space="preserve"><value>Commands    Get help</value></data>
+  <data name="HelpInfoBody" xml:space="preserve"><value>Returns session, width, height, mouseX/Y, foreground pid, process, window class and bounds. Verify focus before typing and recheck size after resizing. workerElevated and foregroundElevated indicate administrator status. A null foregroundElevated means the token is inaccessible. The CLI uses the terminal’s current permission level. inputRestricted means this window limits input.</value></data>
+  <data name="HelpInfoTitle" xml:space="preserve"><value>Screen dimensions and foreground app</value></data>
+  <data name="HelpInspectBody" xml:space="preserve"><value>Returns name, role, PID, enabled and bounds of the element under the given pixel without clicking or moving.</value></data>
+  <data name="HelpInspectTitle" xml:space="preserve"><value>Inspect a point</value></data>
+  <data name="HelpJson" xml:space="preserve"><value>Send UTF-8 JSON Lines. Read ready, then send one request per line (up to 65536 characters). Check ok on every reply. On false inspect error and code if present. Optional integer session and pid guard the child ID and foreground PID. Screenshots return base64 png in place of file. Finish held input before EOF. Use schema COMMAND for typed parameters.</value></data>
+  <data name="HelpKeyBody" xml:space="preserve"><value>Press in order, release in reverse. Use plus signs or spaces. Each call sends one chord.</value></data>
+  <data name="HelpKeyNames" xml:space="preserve"><value>Use 1 to 8 Windows Forms Keys names separated by +. Common names include</value></data>
+  <data name="HelpKeyTitle" xml:space="preserve"><value>Tap a key or chord</value></data>
+  <data name="HelpKeydownBody" xml:space="preserve"><value>Keep these keys down across commands. Pair with keyup or release. Works with mouse actions.</value></data>
+  <data name="HelpKeydownTitle" xml:space="preserve"><value>Hold one or more keys</value></data>
+  <data name="HelpKeyupBody" xml:space="preserve"><value>Release in reverse order. Use the same key names as keydown.</value></data>
+  <data name="HelpKeyupTitle" xml:space="preserve"><value>Release held keys</value></data>
+  <data name="HelpLiftBody" xml:space="preserve"><value>Move to the target and release left or right. Pair with press.</value></data>
+  <data name="HelpLiftTitle" xml:space="preserve"><value>Release a mouse button</value></data>
+  <data name="HelpLogoffBody" xml:space="preserve"><value>Only accepts the ID of your disconnected child. Closes its apps and can discard unsaved data. Use only on explicit request.</value></data>
+  <data name="HelpLogoffTitle" xml:space="preserve"><value>Sign out a disconnected child</value></data>
+  <data name="HelpMoveBody" xml:space="preserve"><value>Move without clicking. Allow hover UI to settle, then capture a screenshot.</value></data>
+  <data name="HelpMoveByBody" xml:space="preserve"><value>DX and DY are relative Windows motion units from -32767 to 32767. Positive moves right or down. Acceleration, edge clipping and pointer locks affect the observed mouseX and mouseY. Use move for exact pixels.</value></data>
+  <data name="HelpMoveByTitle" xml:space="preserve"><value>Move the pointer by a relative offset</value></data>
+  <data name="HelpMoveTitle" xml:space="preserve"><value>Move and hover</value></data>
+  <data name="HelpNodes" xml:space="preserve"><value>nodes include index, parent, role, name, enabled and bounds [left,top,right,bottom), excluding right/bottom. Non-null id,x,y mark hit-tested candidates. A new tree, reconnect or successful click-id invalidates old IDs. truncated indicates a scan limit.</value></data>
+  <data name="HelpObserveBody" xml:space="preserve"><value>Save the original screen PNG to a new path and inspect the focused window. desktop includes all windows. The two observations are sequential, so inspect again after changes.</value></data>
+  <data name="HelpObserveTitle" xml:space="preserve"><value>Capture PNG and UI tree</value></data>
+  <data name="HelpPixelBody" xml:space="preserve"><value>Sample one point without encoding the entire screen. Returns rgb as six uppercase hex digits.</value></data>
+  <data name="HelpPixelTitle" xml:space="preserve"><value>Read one physical pixel</value></data>
+  <data name="HelpPressBody" xml:space="preserve"><value>BUTTON is left or right. Holds the button across commands. Use move, then lift. Use release after a failed gesture.</value></data>
+  <data name="HelpPressTitle" xml:space="preserve"><value>Hold a mouse button</value></data>
+  <data name="HelpReleaseBody" xml:space="preserve"><value>Release currently pressed child keyboard keys and mouse buttons, including tracked holds. Returns released virtual key codes. Does not change lock toggles.</value></data>
+  <data name="HelpReleaseTitle" xml:space="preserve"><value>Release all keys and buttons</value></data>
+  <data name="HelpReturns" xml:space="preserve"><value>Success fields include {0}.</value></data>
+  <data name="HelpRightBody" xml:space="preserve"><value>Send a right click. Inspect the context menu with tree desktop.</value></data>
+  <data name="HelpRightTitle" xml:space="preserve"><value>Right click</value></data>
+  <data name="HelpRunBody" xml:space="preserve"><value>Connect in Agent Desktop first. Specify an .exe name (extension optional) or absolute path. Names are resolved on the child desktop using the system and Windows directories, App Paths and PATH. The working directory is the user profile. Pass arguments separately and quote spaces. Give URLs and files to the program as arguments. There is no shell expansion.&#10;Before --, optional --session ID and --pid PID check the child and current foreground process from info. Everything after -- goes to the program, including literal --pid and --session. For attach use program and an optional args array of strings. Avoid secrets on the command line.</value></data>
+  <data name="HelpRunResult" xml:space="preserve"><value>Runs with the same privileges as the calling terminal. Returns the initial pid and process name immediately. The window may appear later or an existing instance may take over. Verify with wait PROCESS (without .exe), windows or info before typing. Errors include program_not_found, elevation_required and launch_failed.</value></data>
+  <data name="HelpRunTitle" xml:space="preserve"><value>Start a program on the child desktop</value></data>
+  <data name="HelpScanBody" xml:space="preserve"><value>Map key names through the foreground keyboard layout, send Windows scan codes, wait 1 to 10000 ms (default 80), then release in reverse order. Changing foreground process interrupts the hold. Avoid already held keys. Use text for Unicode.</value></data>
+  <data name="HelpScanTitle" xml:space="preserve"><value>Hold keys using keyboard scan codes</value></data>
+  <data name="HelpSchemaBody" xml:space="preserve"><value>Works offline. Omit COMMAND for all commands. Each entry has usage, details, examples, returns and desktop parameters. requests holds matching attach objects, null for local commands. file stays local. Both session and pid are optional integer guards on desktop requests.</value></data>
+  <data name="HelpSchemaTitle" xml:space="preserve"><value>Export machine-readable command help</value></data>
+  <data name="HelpScreenshotBody" xml:space="preserve"><value>Provide an unused filename. Captures a full-size lossless PNG without scaling, labels or cursor. Returns file, width, height and session.</value></data>
+  <data name="HelpScreenshotTitle" xml:space="preserve"><value>Save a native PNG</value></data>
+  <data name="HelpScrollBody" xml:space="preserve"><value>Move to X Y, then scroll. Positive up, negative down. 120 per notch, absolute range 1 to 12000.</value></data>
+  <data name="HelpScrollTitle" xml:space="preserve"><value>Scroll vertically</value></data>
+  <data name="HelpServeBody" xml:space="preserve"><value>Run without a connected GUI. --resume permits a disconnected child. --ask-once prompts locally and permits reconnect requests. EOF disconnects the session.</value></data>
+  <data name="HelpServeTitle" xml:space="preserve"><value>Run standalone broker</value></data>
+  <data name="HelpStatusBody" xml:space="preserve"><value>Works without the manager. child=-1 means no child. childState=0 active, 4 disconnected. IDs can change after sign-out.</value></data>
+  <data name="HelpStatusTitle" xml:space="preserve"><value>Read child session status</value></data>
+  <data name="HelpTextBody" xml:space="preserve"><value>Type 1 to 4096 UTF-16 units without an IME or the clipboard. Verify focus first. Quote spaces. Use text -- --help to enter literal --help. Use key Return for Enter. Avoid command-line secrets.</value></data>
+  <data name="HelpTextTitle" xml:space="preserve"><value>Type Unicode text</value></data>
+  <data name="HelpTreeBody" xml:space="preserve"><value>Inspect the foreground window. desktop includes popup menus, taskbar and other windows. index and parent encode hierarchy. Use screenshots for custom UI.</value></data>
+  <data name="HelpTreeTitle" xml:space="preserve"><value>List UI Automation nodes</value></data>
+  <data name="HelpWaitBody" xml:space="preserve"><value>Process name without .exe. Timeout in milliseconds, default 3000, range 0 to 10000. Blocks other requests during the wait.</value></data>
+  <data name="HelpWaitPixelBody" xml:space="preserve"><value>Sample now and about every 40 ms. Set tolerance before MS. MS defaults to 3000, range 0 to 10000. A timeout returns ok=false, code=timeout, last rgb and elapsedMs. Requests on this channel wait in order.</value></data>
+  <data name="HelpWaitPixelTitle" xml:space="preserve"><value>Wait for a pixel color</value></data>
+  <data name="HelpWaitTitle" xml:space="preserve"><value>Wait for foreground process</value></data>
+  <data name="HelpWindowsBody" xml:space="preserve"><value>List titled top-level windows in the child, including hwnd, PID, title, minimized and active flags.</value></data>
+  <data name="HelpWindowsTitle" xml:space="preserve"><value>List application windows</value></data>
+  <data name="HelpWire" xml:space="preserve"><value>JSON requests for attach or serve</value></data>
+  <data name="HistoryAudio" xml:space="preserve"><value>Check audio</value></data>
+  <data name="HistoryCapture" xml:space="preserve"><value>Capture screen</value></data>
+  <data name="HistoryClick" xml:space="preserve"><value>Click {0}</value></data>
+  <data name="HistoryClickId" xml:space="preserve"><value>Click control {0}</value></data>
+  <data name="HistoryDesktop" xml:space="preserve"><value>desktop</value></data>
+  <data name="HistoryDouble" xml:space="preserve"><value>Double-click {0}</value></data>
+  <data name="HistoryDown" xml:space="preserve"><value>Scroll down {0} at {1}</value></data>
+  <data name="HistoryDrag" xml:space="preserve"><value>Drag {0} → {1}</value></data>
+  <data name="HistoryFind" xml:space="preserve"><value>Find {0}</value></data>
+  <data name="HistoryFindColor" xml:space="preserve"><value>Find color {0}</value></data>
+  <data name="HistoryFocus" xml:space="preserve"><value>Focus window {0}</value></data>
+  <data name="HistoryForeground" xml:space="preserve"><value>active window</value></data>
+  <data name="HistoryHold" xml:space="preserve"><value>Hold {0} for {1} ms</value></data>
+  <data name="HistoryInfo" xml:space="preserve"><value>Read desktop info</value></data>
+  <data name="HistoryInspect" xml:space="preserve"><value>Inspect point {0}</value></data>
+  <data name="HistoryKey" xml:space="preserve"><value>Press {0}</value></data>
+  <data name="HistoryKeyDown" xml:space="preserve"><value>Hold {0}</value></data>
+  <data name="HistoryKeyUp" xml:space="preserve"><value>Release {0}</value></data>
+  <data name="HistoryLeft" xml:space="preserve"><value>left</value></data>
+  <data name="HistoryLift" xml:space="preserve"><value>Release {0} button at {1}</value></data>
+  <data name="HistoryMove" xml:space="preserve"><value>Move mouse to {0}</value></data>
+  <data name="HistoryMute" xml:space="preserve"><value>Mute</value></data>
+  <data name="HistoryObserve" xml:space="preserve"><value>Capture and inspect {0}</value></data>
+  <data name="HistoryPixel" xml:space="preserve"><value>Sample pixel at {0}</value></data>
+  <data name="HistoryPress" xml:space="preserve"><value>Hold {0} button at {1}</value></data>
+  <data name="HistoryRelative" xml:space="preserve"><value>Move mouse by {0}, {1}</value></data>
+  <data name="HistoryRight" xml:space="preserve"><value>right</value></data>
+  <data name="HistoryRightClick" xml:space="preserve"><value>Right-click {0}</value></data>
+  <data name="HistoryRun" xml:space="preserve"><value>Start {0}</value></data>
+  <data name="HistoryScan" xml:space="preserve"><value>Send {0} scan codes for {1} ms</value></data>
+  <data name="HistoryText" xml:space="preserve"><value>Type text ({0} characters)</value></data>
+  <data name="HistoryTree" xml:space="preserve"><value>Inspect {0}</value></data>
+  <data name="HistoryUnmute" xml:space="preserve"><value>Unmute</value></data>
+  <data name="HistoryUp" xml:space="preserve"><value>Scroll up {0} at {1}</value></data>
+  <data name="HistoryWait" xml:space="preserve"><value>Wait for {0}</value></data>
+  <data name="HistoryWaitPixel" xml:space="preserve"><value>Wait for {1} at {0}</value></data>
+  <data name="HistoryWindows" xml:space="preserve"><value>List windows</value></data>
+  <data name="InUse" xml:space="preserve"><value>In use</value></data>
+  <data name="IncorrectPassword" xml:space="preserve"><value>Incorrect password. Please try again.</value></data>
+  <data name="InputHint" xml:space="preserve"><value>Click the preview to send keystrokes. Changing windows releases keys.</value></data>
+  <data name="InvalidResponse" xml:space="preserve"><value>Invalid response</value></data>
+  <data name="KeyboardHint" xml:space="preserve"><value>Keyboard input is directed to the child desktop.</value></data>
+  <data name="LoginCanceled" xml:space="preserve"><value>Sign-in canceled.</value></data>
+  <data name="Mute" xml:space="preserve"><value>Mute desktop</value></data>
+  <data name="NoFrame" xml:space="preserve"><value>No frame</value></data>
+  <data name="Occupied" xml:space="preserve"><value>Desktop in use by another process</value></data>
+  <data name="Offline" xml:space="preserve"><value>Offline</value></data>
+  <data name="ParentSession" xml:space="preserve"><value>Parent {0}</value></data>
+  <data name="PasswordNote" xml:space="preserve"><value>Use your password instead of a PIN. It stays in memory until you quit Agent Desktop.</value></data>
+  <data name="PasswordRequired" xml:space="preserve"><value>Enter your password.</value></data>
+  <data name="PixelTimeout" xml:space="preserve"><value>Timed out waiting for the color. Check rgb for the last sample.</value></data>
+  <data name="PleaseWait" xml:space="preserve"><value>Wait…</value></data>
+  <data name="PointerDidNotMove" xml:space="preserve"><value>Windows did not move the pointer to the requested pixel. Check the active window and its privileges.</value></data>
+  <data name="PreviewHint" xml:space="preserve"><value>Connect to view the live desktop</value></data>
+  <data name="PreviewUnavailable" xml:space="preserve"><value>Preview unavailable</value></data>
+  <data name="Quit" xml:space="preserve"><value>Quit Agent Desktop</value></data>
+  <data name="ReadOnlyHint" xml:space="preserve"><value>Read-only preview. CLI access is available.</value></data>
+  <data name="Reconnect" xml:space="preserve"><value>Reconnect</value></data>
+  <data name="ReconnectFailed" xml:space="preserve"><value>Reconnect failed</value></data>
+  <data name="ReleaseAll" xml:space="preserve"><value>Release all inputs</value></data>
+  <data name="ReleaseHint" xml:space="preserve"><value>Release all keys and mouse buttons</value></data>
+  <data name="ResolutionHint" xml:space="preserve"><value>Change resolution and reconnect</value></data>
+  <data name="Restored" xml:space="preserve"><value>Session restored.</value></data>
+  <data name="RestrictedApp" xml:space="preserve"><value>{0} (restricted)</value></data>
+  <data name="Resume" xml:space="preserve"><value>Resume</value></data>
+  <data name="Retained" xml:space="preserve"><value>Session retained until sign-out.</value></data>
+  <data name="ShowManager" xml:space="preserve"><value>Show Agent Desktop</value></data>
+  <data name="SignOut" xml:space="preserve"><value>Sign out</value></data>
+  <data name="SignOutPrompt" xml:space="preserve"><value>Sign out of child session {0}? All its apps will close. Unsaved changes may be lost.</value></data>
+  <data name="SignOutTitle" xml:space="preserve"><value>Sign out</value></data>
+  <data name="SignedOut" xml:space="preserve"><value>Signed out.</value></data>
+  <data name="Success" xml:space="preserve"><value>OK</value></data>
+  <data name="ToggleHistory" xml:space="preserve"><value>Toggle command history</value></data>
+  <data name="TrayHint" xml:space="preserve"><value>Closing hides the window in the tray.</value></data>
+  <data name="UnknownCommand" xml:space="preserve"><value>Unknown command {0}.</value></data>
+  <data name="Unmute" xml:space="preserve"><value>Unmute desktop</value></data>
+  <data name="UpdatingSession" xml:space="preserve"><value>Updating session…</value></data>
+  <data name="VerifyAccount" xml:space="preserve"><value>Verify your account</value></data>
+  <data name="Working" xml:space="preserve"><value>Working</value></data>
+</root>

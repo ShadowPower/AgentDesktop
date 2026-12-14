@@ -1,0 +1,55 @@
+# 项目不包含 GitHub 配置目录
+.github/
+
+# .NET 编译输出和 NSIS 安装包
+[Bb]in/
+[Oo]bj/
+/dist/
+/publish/
+*.pdb
+*.binlog
+
+# 自动化测试、桌面截图和诊断记录
+/artifacts/
+/screenshots/
+TestResults/
+coverage/
+*.trx
+*.coverage
+*.coveragexml
+*.log
+*.dmp
+*.mdmp
+
+# 本地配置、凭据和签名密钥
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pfx
+*.p12
+*.snk
+*.key
+
+# Visual Studio、Rider 和 VS Code
+.vs/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# 临时文件和系统缓存
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+Thumbs.db
+[Dd]esktop.ini
+.DS_Store

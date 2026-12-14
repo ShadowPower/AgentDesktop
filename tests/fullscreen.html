@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Agent Desktop Canvas Test</title>
+<style>
+  * { margin:0; overflow:hidden; background:#10192b }
+  canvas { display:block; width:100vw; height:100vh }
+</style>
+<canvas></canvas>
+<script>
+"use strict";
+// One canvas, no DOM controls. All positions and input checks use device pixels.
+const surface = document.querySelector("canvas"), ctx = surface.getContext("2d");
+let width, height, tx, ty, lastX, lastY, hit=false, moved=false, dash=false, jump=false;
+let jumpTime=0, dashTime=0, dashMs=0, jumpMs=0, shift=false;
+function resize() {
+  width = surface.width = Math.round(innerWidth * devicePixelRatio);
+  height = surface.height = Math.round(innerHeight * devicePixelRatio);
+  tx = Math.round(width*.71);
+  ty = Math.round(height*.46);
+}
+window.addEventListener("resize", resize);
+resize();
+function down(e) {
+  if (e.repeat) return;
+  if (e.code === "ShiftLeft" || e.code === "ShiftRight") shift=true;
+  if (e.code === "KeyW" && shift && hit && moved) dashTime=performance.now();
+  if (e.code === "Space" && dash) jumpTime=performance.now();
+}
+function up(e) {
+  if (e.code.startsWith("Shift")) shift=false;
+  if (e.code === "KeyW" && dashTime) {
+    dashMs=Math.round(performance.now()-dashTime);
+    dash=shift && dashMs>=100;
+    dashTime=0;
+  }
+  if (e.code === "Space" && jumpTime) {
+    jumpMs=Math.round(performance.now()-jumpTime);
+    jump=jumpMs>=100;
+    jumpTime=0;
+  }
+}
+window.addEventListener("keydown",down);
+window.addEventListener("keyup",up);
+surface.addEventListener("click", e=>{
+  lastX=Math.round(e.clientX*devicePixelRatio);
+  lastY=Math.round(e.clientY*devicePixelRatio);
+  if (Math.hypot(lastX-tx,lastY-ty)<34) hit=true;
+});
+surface.addEventListener("mousemove", e=>{
+  if (hit && e.clientX*devicePixelRatio > lastX+2 && e.clientY*devicePixelRatio > lastY+2) moved=true;
+});
+function text(value, x, y, size, color="#f1f6ff", weight=500) {
+  ctx.fillStyle=color; ctx.font=weight+" "+size+"px Segoe UI, sans-serif"; ctx.fillText(value,x,y);
+}
+function draw(time) {
+  ctx.fillStyle="#10192b"; ctx.fillRect(0,0,width,height);
+  const glow=ctx.createRadialGradient(tx,ty,20,tx,ty,width*.52);
+  glow.addColorStop(0,"#1d415a"); glow.addColorStop(1,"#10192b");
+  ctx.fillStyle=glow; ctx.fillRect(0,0,width,height);
+  for (let i=0; i<110; i++) {
+    ctx.fillStyle=i%3 ? "#315376" : "#496987";
+    ctx.fillRect(width-((i*137+time/65)%width),(i*193)%height,2,2);
+  }
+  text("AGENT DESKTOP    /    CANVAS",60,70,16,"#86aed8",650);
+  text(jump?"All checks passed":"Input flight test",60,156,44,"#f6fbff",650);
+  text(width+" x "+height+"     physical pixels",62,198,20,"#a4c3dd");
+  const stages=[
+    [hit,"Click the green target",hit?lastX+", "+lastY:""],
+    [moved,"Move right and down",""],
+    [dash,"Hold Shift + W",dashMs?dashMs+" ms":""],
+    [jump,"Hold Space",jumpMs?jumpMs+" ms":""]
+  ];
+  stages.forEach(([ok,label,value],i)=>{
+    const y=height*.42+i*56;
+    ctx.fillStyle=ok?"#79f2c7":"#395371";
+    ctx.beginPath();ctx.arc(70,y-6,6,0,Math.PI*2);ctx.fill();
+    text(label,95,y,21);
+    text(value,356,y,19,"#a4c3dd");
+  });
+  ctx.save();ctx.translate(tx,ty);
+  for (let i=1;i<=4;i++) {
+    ctx.strokeStyle="#416780"; ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.arc(0,0,40+i*38,0,2*Math.PI);ctx.stroke();
+  }
+  ctx.rotate(time/1700);
+  ctx.strokeStyle="#80bde8";ctx.lineWidth=3;
+  for (let i=0;i<3;i++){
+    ctx.beginPath();ctx.arc(0,0,61,0,Math.PI/3);ctx.stroke();ctx.rotate(Math.PI*2/3);
+  }
+  ctx.restore();
+  ctx.fillStyle=jump?"#9686FF":dash?"#38A5FA":moved?"#F2B53F":hit?"#FF7361":"#27D8A0";
+  ctx.beginPath();ctx.arc(tx,ty,34,0,Math.PI*2);ctx.fill();
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+</html>

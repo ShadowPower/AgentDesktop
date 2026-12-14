@@ -1,0 +1,4 @@
+interface:
+  display_name: "Windows Agent Desktop"
+  short_description: "Observe and operate a Windows background desktop"
+  default_prompt: "Use $windows-agent-desktop to inspect and operate the active Windows child session."
