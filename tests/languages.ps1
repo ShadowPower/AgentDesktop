@@ -29,7 +29,7 @@ function Read-Help([string[]]$arguments) {
 }
 $index = Read-Help @()
 $topics = [regex]::Matches($index,'(?m)^  ([a-z-]+)\s+')
-if ($topics.Count -lt 39 -or $index -notmatch '(?m)^  run\s+') { throw 'Missing help index' }
+if ($topics.Count -lt 52 -or $index -notmatch '(?m)^  run\s+' -or $index -notmatch '(?m)^  mcp\s+') { throw 'Missing help index' }
 foreach ($match in $topics) {
     $topic = $match.Groups[1].Value
     $page = Read-Help @('help',$topic)

@@ -93,7 +93,7 @@ internal static class Broker
                         if (password != null && IsReconnect(line)) return child;
                         writer.WriteLine(line);
                         Task<string> response = reader.ReadLineAsync();
-                        Pump(host, () => response.IsCompleted, 15);
+                        Pump(host, () => response.IsCompleted, 25);
                         string reply = response.GetAwaiter().GetResult();
                         if (reply == null) throw new EndOfStreamException(Strings.ErrorWorkerExit);
                         Output.WriteLine(reply);
@@ -165,6 +165,11 @@ internal static class Broker
             Session.SetProcessDPIAware();
             string command = string.Join(" ", args);
             int target;
+            if (args[0] == "mcp")
+            {
+                McpServer.Run(args, Output);
+                return 0;
+            }
             if (args.Length == 2 && args[0] == "logoff" && int.TryParse(args[1], out target))
             {
                 Session.LogOffDisconnectedChild(target);

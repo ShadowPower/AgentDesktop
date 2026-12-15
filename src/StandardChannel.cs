@@ -45,7 +45,7 @@ internal sealed class StandardChannel : IDisposable
             Task<string> response = reader.ReadLineAsync();
             using (var timeout = new System.Threading.CancellationTokenSource())
             {
-                if (await Task.WhenAny(response, Task.Delay(15000, timeout.Token)).ConfigureAwait(false) != response)
+                if (await Task.WhenAny(response, Task.Delay(25000, timeout.Token)).ConfigureAwait(false) != response)
                     throw new TimeoutException(Strings.ErrorTimeout);
                 timeout.Cancel();
             }

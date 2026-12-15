@@ -108,9 +108,16 @@ internal static class Input
 
     public static void Button(string button, bool down, bool manual = false)
     {
-        uint flag = button == "right" ? 8u : button == "left" ? 2u : 0u;
-        if (flag == 0) throw new ArgumentException(Strings.ErrorButton);
-        Transition(flag == 2 ? 1 : 2, down, manual, Pointer(0, 0, down ? flag : flag << 1));
+        uint flag;
+        int code;
+        switch ((button ?? "").ToLowerInvariant())
+        {
+            case "left": flag = 2u; code = 1; break;
+            case "right": flag = 8u; code = 2; break;
+            case "middle": flag = 32u; code = 4; break;
+            default: throw new ArgumentException(Strings.ErrorButton);
+        }
+        Transition(code, down, manual, Pointer(0, 0, down ? flag : flag << 1));
     }
 
     [DllImport("user32.dll")]
@@ -151,35 +158,107 @@ internal static class Input
         {
             try
             {
-                if (code == 1 || code == 2) Button(code == 1 ? "left" : "right", false, manual);
+                if (code == 1 || code == 2 || code == 4)
+                    Button(code == 1 ? "left" : code == 2 ? "right" : "middle", false, manual);
                 else PhysicalKey(code, false, manual);
             }
             catch (Win32Exception) { } // Still attempt the remaining key-up events.
         }
     }
 
-    public static void Wheel(int delta)
+    public static void ValidateWheel(int delta, int deltaX = 0)
     {
-        if (delta == 0 || delta < -12000 || delta > 12000) throw new ArgumentOutOfRangeException("delta");
-        Event e = Pointer(0, 0, 0x800);
-        e.payload.mouse.data = delta;
-        Send(new[] { e });
+        if ((delta == 0 && deltaX == 0) || delta < -12000 || delta > 12000 || deltaX < -12000 || deltaX > 12000)
+            throw new ArgumentOutOfRangeException("delta");
     }
 
-    public static void Drag(int x, int y, int endX, int endY)
+    public static void Wheel(int delta, int deltaX = 0)
     {
-        if (!Screen.PrimaryScreen.Bounds.Contains(endX, endY)) throw new ArgumentOutOfRangeException("destination");
-        PointAt(x, y, false);
-        Button("left", true);
+        ValidateWheel(delta, deltaX);
+        var events = new List<Event>();
+        if (delta != 0)
+        {
+            Event vertical = Pointer(0, 0, 0x800);
+            vertical.payload.mouse.data = delta;
+            events.Add(vertical);
+        }
+        if (deltaX != 0)
+        {
+            Event horizontal = Pointer(0, 0, 0x1000);
+            horizontal.payload.mouse.data = deltaX;
+            events.Add(horizontal);
+        }
+        Send(events.ToArray());
+    }
+
+    public static void Click(int x, int y, string button = "left", int count = 1, string[] modifiers = null)
+    {
+        if (count < 1 || count > 3) throw new ArgumentOutOfRangeException("count");
+        string normalized = string.IsNullOrEmpty(button) ? "left" : button.ToLowerInvariant();
+        if (normalized != "left" && normalized != "right" && normalized != "middle")
+            throw new ArgumentException(Strings.ErrorButton);
+        var held = new List<int>();
         try
         {
-            for (int step = 1; step <= 16; step++)
+            if (modifiers != null && modifiers.Length > 0)
             {
-                System.Threading.Thread.Sleep(16);
-                PointAt(x + (endX - x) * step / 16, y + (endY - y) * step / 16, false);
+                string[] names = Expand(modifiers);
+                foreach (string name in names)
+                {
+                    int code = KeyCode(name);
+                    int physical = PhysicalCode(code);
+                    if (GetAsyncKeyState(physical) >= 0)
+                    {
+                        PhysicalKey(code, true);
+                        held.Add(code);
+                    }
+                }
+            }
+            PointAt(x, y, false);
+            for (int i = 0; i < count; i++)
+            {
+                Button(normalized, true);
+                Button(normalized, false);
             }
         }
-        finally { Button("left", false); }
+        finally
+        {
+            for (int i = held.Count - 1; i >= 0; i--)
+                PhysicalKey(held[i], false);
+        }
+    }
+
+    public static void Drag(int x, int y, int endX, int endY, string button = "left")
+    {
+        DragPath(new[] { new Point(x, y), new Point(endX, endY) }, button);
+    }
+
+    public static void DragPath(Point[] path, string button = "left")
+    {
+        if (path == null || path.Length < 2) throw new ArgumentException(Strings.ErrorDestination);
+        Rectangle area = Screen.PrimaryScreen.Bounds;
+        foreach (Point pt in path)
+            if (!area.Contains(pt)) throw new ArgumentOutOfRangeException("destination");
+        string normalized = string.IsNullOrEmpty(button) ? "left" : button.ToLowerInvariant();
+        if (normalized != "left" && normalized != "right" && normalized != "middle")
+            throw new ArgumentException(Strings.ErrorButton);
+        PointAt(path[0].X, path[0].Y, false);
+        Button(normalized, true);
+        try
+        {
+            int stepsPerSegment = Math.Max(4, 16 / (path.Length - 1));
+            for (int seg = 0; seg < path.Length - 1; seg++)
+            {
+                Point start = path[seg], end = path[seg + 1];
+                for (int step = 1; step <= stepsPerSegment; step++)
+                {
+                    System.Threading.Thread.Sleep(16);
+                    PointAt(start.X + (end.X - start.X) * step / stepsPerSegment,
+                            start.Y + (end.Y - start.Y) * step / stepsPerSegment, false);
+                }
+            }
+        }
+        finally { Button(normalized, false); }
     }
 
     private static Event Key(ushort key, ushort scan, uint flags)
@@ -221,21 +300,76 @@ internal static class Input
 
     public static int KeyCode(string name)
     {
-        switch ((name ?? "").ToLowerInvariant())
+        if (name == null) throw new ArgumentException(Strings.ErrorKey);
+        string raw = name.Trim();
+        if (raw.Length == 1)
         {
-            case "plus": return (int)Keys.Oemplus;
-            case "minus": return (int)Keys.OemMinus;
+            char ch = raw[0];
+            if (ch >= '0' && ch <= '9') return ch;
+            switch (ch)
+            {
+                case '+': case '=': return (int)Keys.Oemplus;
+                case '-': return (int)Keys.OemMinus;
+                case ',': return (int)Keys.Oemcomma;
+                case '.': return (int)Keys.OemPeriod;
+                case '/': return (int)Keys.OemQuestion;
+                case '\\': return (int)Keys.Oem5;
+                case ';': return (int)Keys.Oem1;
+                case '\'': return (int)Keys.Oem7;
+                case '[': return (int)Keys.OemOpenBrackets;
+                case ']': return (int)Keys.Oem6;
+                case '`': return (int)Keys.Oemtilde;
+            }
+        }
+        switch (raw.ToLowerInvariant())
+        {
+            case "plus": case "equal": case "equals": return (int)Keys.Oemplus;
+            case "minus": case "hyphen": return (int)Keys.OemMinus;
+            case "comma": return (int)Keys.Oemcomma;
+            case "period": case "dot": return (int)Keys.OemPeriod;
+            case "slash": return (int)Keys.OemQuestion;
+            case "backslash": return (int)Keys.Oem5;
+            case "semicolon": return (int)Keys.Oem1;
+            case "apostrophe": case "quote": return (int)Keys.Oem7;
+            case "bracketleft": return (int)Keys.OemOpenBrackets;
+            case "bracketright": return (int)Keys.Oem6;
+            case "grave": case "backquote": return (int)Keys.Oemtilde;
             case "ctrl": case "control": return (int)Keys.ControlKey;
-            case "alt": return (int)Keys.Menu;
-            case "win": return (int)Keys.LWin;
+            case "control_l": case "lctrl": case "controlleft": return (int)Keys.LControlKey;
+            case "control_r": case "rctrl": case "controlright": return (int)Keys.RControlKey;
+            case "alt": case "option": return (int)Keys.Menu;
+            case "alt_l": case "lalt": case "altleft": return (int)Keys.LMenu;
+            case "alt_r": case "ralt": case "altright": case "altgr": return (int)Keys.RMenu;
+            case "win": case "win_l": case "lwin": case "super": case "super_l":
+            case "meta": case "meta_l": case "metaleft": case "cmd": case "command": case "windows":
+                return (int)Keys.LWin;
+            case "win_r": case "rwin": case "super_r": case "meta_r": case "metaright":
+                return (int)Keys.RWin;
             case "shift": return (int)Keys.ShiftKey;
-            case "esc": return (int)Keys.Escape;
-            case "backspace": return (int)Keys.Back;
+            case "shift_l": case "lshift": case "shiftleft": return (int)Keys.LShiftKey;
+            case "shift_r": case "rshift": case "shiftright": return (int)Keys.RShiftKey;
+            case "esc": case "escape": return (int)Keys.Escape;
+            case "backspace": case "back_space": case "bs": return (int)Keys.Back;
+            case "kp_enter": case "numpadenter": return (int)Keys.Return;
+            case "spacebar": return (int)Keys.Space;
+            case "del": return (int)Keys.Delete;
+            case "ins": return (int)Keys.Insert;
+            case "arrowup": return (int)Keys.Up;
+            case "arrowdown": return (int)Keys.Down;
+            case "arrowleft": return (int)Keys.Left;
+            case "arrowright": return (int)Keys.Right;
+            case "page_up": case "pgup": case "prior": return (int)Keys.PageUp;
+            case "page_down": case "pgdn": case "next": return (int)Keys.PageDown;
+            case "caps_lock": case "capslock": return (int)Keys.Capital;
+            case "num_lock": case "numlock": return (int)Keys.NumLock;
+            case "scroll_lock": case "scrolllock": return (int)Keys.Scroll;
+            case "print": case "printscreen": case "prtsc": case "sys_req": return (int)Keys.PrintScreen;
+            case "break": return (int)Keys.Pause;
+            case "contextmenu": return (int)Keys.Apps;
         }
         Keys key;
-        if (name != null && name.Length == 1 && name[0] >= '0' && name[0] <= '9') return name[0];
-        if (string.IsNullOrEmpty(name) || !char.IsLetter(name[0]) || name.Contains(",") ||
-            !Enum.TryParse(name, true, out key) || (int)key < 8 || (int)key > 254 || !Enum.IsDefined(typeof(Keys), key))
+        if (string.IsNullOrEmpty(raw) || !char.IsLetter(raw[0]) || raw.Contains(",") ||
+            !Enum.TryParse(raw, true, out key) || (int)key < 8 || (int)key > 254 || !Enum.IsDefined(typeof(Keys), key))
             throw new ArgumentException(Strings.ErrorKey);
         return (int)key;
     }
@@ -245,7 +379,16 @@ internal static class Input
         if (keys == null) throw new ArgumentException(Strings.ErrorMissingKeys);
         var result = new List<string>();
         foreach (string group in keys)
-            foreach (string name in group.Split('+')) result.Add(name.Trim());
+        {
+            if (group == null) throw new ArgumentException(Strings.ErrorKey);
+            string trimmed = group.Trim();
+            if (trimmed == "+") { result.Add("+"); continue; }
+            bool trailingPlus = trimmed.EndsWith("++", StringComparison.Ordinal);
+            string body = trailingPlus ? trimmed.Substring(0, trimmed.Length - 2) : trimmed;
+            if (body.Length > 0)
+                foreach (string name in body.Split('+')) result.Add(name.Trim());
+            if (trailingPlus) result.Add("+");
+        }
         if (result.Count < 1 || result.Count > 8) throw new ArgumentException(Strings.ErrorChord);
         var distinct = new HashSet<int>();
         foreach (string key in result)
@@ -253,11 +396,23 @@ internal static class Input
         return result.ToArray();
     }
 
-    public static void Hold(string chord, bool down)
+    public static string[] NormalizeChord(string[] keys, string name)
     {
-        string[] names = Expand(new[] { chord });
+        if (keys != null && keys.Length > 0) return keys;
+        if (!string.IsNullOrEmpty(name)) return new[] { name };
+        throw new ArgumentException(Strings.ErrorMissingKeys);
+    }
+
+    public static void Hold(string[] chord, bool down)
+    {
+        string[] names = Expand(chord);
         if (!down) Array.Reverse(names);
         foreach (string key in names) PhysicalKey(KeyCode(key), down);
+    }
+
+    public static void Hold(string chord, bool down)
+    {
+        Hold(new[] { chord }, down);
     }
 
     [DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(IntPtr hwnd, IntPtr pid);
@@ -269,10 +424,10 @@ internal static class Input
         return GetKeyboardLayout(GetWindowThreadProcessId(window, IntPtr.Zero));
     }
 
-    public static object Timed(string chord, int duration, bool scan, IntPtr window, Action check)
+    public static object Timed(string[] chord, int duration, bool scan, IntPtr window, Action check)
     {
         if (duration < 1 || duration > 10000) throw new ArgumentOutOfRangeException("duration");
-        string[] names = Expand(new[] { chord });
+        string[] names = Expand(chord);
         var down = new Event[names.Length];
         var up = new Event[names.Length];
         IntPtr layout = ForegroundLayout(window);

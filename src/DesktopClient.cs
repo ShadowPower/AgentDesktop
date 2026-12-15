@@ -28,7 +28,7 @@ internal sealed class DesktopClient
 
     public static Dictionary<string, object> Decode(string line)
     {
-        var json = new JavaScriptSerializer { MaxJsonLength = 16000000, RecursionLimit = 8 };
+        var json = new JavaScriptSerializer { MaxJsonLength = 16000000, RecursionLimit = 12 };
         var data = json.Deserialize<Dictionary<string, object>>(line);
         if (data == null) throw new InvalidDataException(Strings.InvalidResponse);
         return data;
@@ -114,7 +114,7 @@ internal sealed class DesktopClient
         AcceptConnection(data, child);
     }
 
-    public async Task<string> Request(string request, int? ticket = null, int timeout = 20000)
+    public async Task<string> Request(string request, int? ticket = null, int timeout = 30000)
     {
         int owner = ticket ?? Volatile.Read(ref generation);
         await transaction.WaitAsync().ConfigureAwait(false);

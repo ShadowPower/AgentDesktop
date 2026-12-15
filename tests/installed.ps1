@@ -19,7 +19,7 @@ try {
     $index = AgentDesktop
     if ($LASTEXITCODE -ne 0 -or !($index -match 'AgentDesktop <command> --help')) { throw 'Empty command index' }
     $commands = @(foreach ($line in $index) { if ($line -match '^  ([a-z-]+)\s+') { $Matches[1] } })
-    if ($commands.Count -lt 39 -or 'run' -notin $commands) { throw "Incomplete index ($($commands.Count))" }
+    if ($commands.Count -lt 52 -or 'run' -notin $commands -or 'mcp' -notin $commands -or 'batch' -notin $commands -or 'computer' -notin $commands) { throw "Incomplete index ($($commands.Count))" }
     foreach ($command in $commands) {
         $page = AgentDesktop $command --help
         if ($LASTEXITCODE -ne 0 -or !($page -match "^  AgentDesktop $command( |$)")) { throw "Missing help for $command" }

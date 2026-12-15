@@ -21,13 +21,15 @@ internal sealed class ChildAutomation
     private readonly string prefix = Session.Current + "-" + Guid.NewGuid().ToString("N").Substring(0, 10) + "-";
     private readonly Stopwatch watch = Stopwatch.StartNew();
     private readonly Rect screen;
-    private string query;
+    private readonly int maxNodes;
+    private string query, roleFilter;
     private int visited;
     private bool truncated;
 
-    public ChildAutomation(int width, int height)
+    public ChildAutomation(int width, int height, int maxNodes = 400)
     {
         screen = new Rect(0, 0, width, height);
+        this.maxNodes = maxNodes < 1 ? 400 : Math.Min(maxNodes, 1000);
     }
 
     private static bool Hit(AutomationElement element, int x, int y)
@@ -50,9 +52,62 @@ internal sealed class ChildAutomation
             type != ControlType.Text && type != ControlType.Image;
     }
 
+    private static string Truncate(string text, int max)
+    {
+        if (string.IsNullOrEmpty(text)) return null;
+        return text.Length > max ? text.Substring(0, max) : text;
+    }
+
+    private static string ReadValue(AutomationElement element, bool isPassword)
+    {
+        if (isPassword) return null;
+        try
+        {
+            if (!true.Equals(element.GetCurrentPropertyValue(AutomationElement.IsValuePatternAvailableProperty))) return null;
+            var pattern = element.GetCurrentPattern(ValuePattern.Pattern) as ValuePattern;
+            if (pattern == null) return null;
+            string value = pattern.Current.Value;
+            if (value == null) return null;
+            return value.Length > 160 ? value.Substring(0, 160) : value;
+        }
+        catch (ElementNotAvailableException) { return null; }
+        catch (InvalidOperationException) { return null; }
+        catch (COMException) { return null; }
+    }
+
+    private static object ReadChecked(AutomationElement element)
+    {
+        try
+        {
+            if (!true.Equals(element.GetCurrentPropertyValue(AutomationElement.IsTogglePatternAvailableProperty))) return null;
+            var pattern = element.GetCurrentPattern(TogglePattern.Pattern) as TogglePattern;
+            if (pattern == null) return null;
+            ToggleState state = pattern.Current.ToggleState;
+            if (state == ToggleState.On) return true;
+            if (state == ToggleState.Off) return false;
+            return "indeterminate";
+        }
+        catch (ElementNotAvailableException) { return null; }
+        catch (InvalidOperationException) { return null; }
+        catch (COMException) { return null; }
+    }
+
+    private static bool? ReadSelected(AutomationElement element)
+    {
+        try
+        {
+            if (!true.Equals(element.GetCurrentPropertyValue(AutomationElement.IsSelectionItemPatternAvailableProperty))) return null;
+            var pattern = element.GetCurrentPattern(SelectionItemPattern.Pattern) as SelectionItemPattern;
+            return pattern == null ? (bool?)null : pattern.Current.IsSelected;
+        }
+        catch (ElementNotAvailableException) { return null; }
+        catch (InvalidOperationException) { return null; }
+        catch (COMException) { return null; }
+    }
+
     private bool Limit()
     {
-        if (visited >= 400 || watch.ElapsedMilliseconds > 4500) truncated = true;
+        if (visited >= maxNodes || watch.ElapsedMilliseconds > 4500) truncated = true;
         return truncated;
     }
 
@@ -71,33 +126,53 @@ internal sealed class ChildAutomation
                 int index = visited - 1;
                 nextParent = index;
                 ControlType type = info.ControlType;
+                string role = type.ProgrammaticName.Substring("ControlType.".Length);
                 bool enabled = info.IsEnabled;
                 string name = info.IsPassword ? "" : info.Name ?? "";
+                string automationId = Truncate(info.AutomationId, 80);
+                bool focused = info.HasKeyboardFocus;
                 int left = (int)Math.Floor(clipped.Left), top = (int)Math.Floor(clipped.Top);
                 int right = (int)Math.Ceiling(clipped.Right), bottom = (int)Math.Ceiling(clipped.Bottom);
-                int? x = null, y = null;
-                string id = null;
-                if (enabled && (Candidate(type) || (bool)element.GetCurrentPropertyValue(AutomationElement.IsInvokePatternAvailableProperty)))
+                bool nameMatch = query == null || name.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0;
+                bool roleMatch = roleFilter == null || string.Equals(role, roleFilter, StringComparison.OrdinalIgnoreCase);
+                if (nameMatch && roleMatch)
                 {
-                    int cx = (left + right) / 2, cy = (top + bottom) / 2;
-                    Point point;
-                    if (element.TryGetClickablePoint(out point) && clipped.Contains(point))
+                    int? x = null, y = null;
+                    string id = null;
+                    if (enabled && (Candidate(type) || true.Equals(element.GetCurrentPropertyValue(AutomationElement.IsInvokePatternAvailableProperty))))
                     {
-                        cx = (int)point.X;
-                        cy = (int)point.Y;
+                        int cx = (left + right) / 2, cy = (top + bottom) / 2;
+                        Point point;
+                        if (element.TryGetClickablePoint(out point) && clipped.Contains(point))
+                        {
+                            cx = (int)point.X;
+                            cy = (int)point.Y;
+                        }
+                        if (cx >= left && cx < right && cy >= top && cy < bottom && Hit(element, cx, cy))
+                        {
+                            x = cx;
+                            y = cy;
+                            id = prefix + index;
+                            targets[id] = new Target { element = element, bounds = bounds, name = name, x = cx, y = cy };
+                        }
                     }
-                    if (cx >= left && cx < right && cy >= top && cy < bottom && Hit(element, cx, cy))
-                    {
-                        x = cx;
-                        y = cy;
-                        id = prefix + index;
-                        targets[id] = new Target { element = element, bounds = bounds, name = name, x = cx, y = cy };
-                    }
+                    nodes.Add(new {
+                        index,
+                        parent,
+                        role,
+                        name = name.Length > 160 ? name.Substring(0, 160) : name,
+                        automationId,
+                        enabled,
+                        focused,
+                        value = ReadValue(element, info.IsPassword),
+                        @checked = ReadChecked(element),
+                        selected = ReadSelected(element),
+                        bounds = new[] { left, top, right, bottom },
+                        x,
+                        y,
+                        id
+                    });
                 }
-                if (query == null || name.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0)
-                    nodes.Add(new { index, parent, role = type.ProgrammaticName.Substring("ControlType.".Length),
-                    name = name.Length > 160 ? name.Substring(0, 160) : name, enabled,
-                    bounds = new[] { left, top, right, bottom }, x, y, id });
             }
             if (depth == 24) return;
             for (var item = walker.GetFirstChild(element); item != null && !Limit(); item = walker.GetNextSibling(item))
@@ -108,27 +183,54 @@ internal sealed class ChildAutomation
         catch (COMException) { }
     }
 
-    public object Observe(IntPtr hwnd, bool desktop, string png, string filter = null)
+    public object Observe(IntPtr hwnd, bool desktop, string png, string filter = null, string role = null,
+        int? imageWidth = null, int? imageHeight = null, int[] region = null)
     {
         query = filter;
+        roleFilter = string.IsNullOrEmpty(role) ? null : role;
         targets.Clear();
         var root = desktop ? AutomationElement.RootElement : AutomationElement.FromHandle(hwnd);
         Visit(root, 0, null);
-        return new { ok = true, session = Session.Current, width = (int)screen.Width, height = (int)screen.Height,
-            scope = desktop ? "desktop" : "foreground", truncated, nodes, png };
+        return new {
+            ok = true,
+            session = Session.Current,
+            width = (int)screen.Width,
+            height = (int)screen.Height,
+            imageWidth = imageWidth ?? (int)screen.Width,
+            imageHeight = imageHeight ?? (int)screen.Height,
+            region,
+            scope = desktop ? "desktop" : "foreground",
+            truncated,
+            nodes,
+            png
+        };
     }
 
     public object At(int x, int y)
     {
         if (x < 0 || y < 0 || x >= screen.Width || y >= screen.Height) throw new ArgumentOutOfRangeException("coordinates");
-        var info = AutomationElement.FromPoint(new Point(x, y)).Current;
+        var element = AutomationElement.FromPoint(new Point(x, y));
+        var info = element.Current;
         var rect = Rect.Intersect(info.BoundingRectangle, screen);
-        return new { ok = true, session = Session.Current, x, y, pid = info.ProcessId,
-            role = info.ControlType.ProgrammaticName.Substring(12), name = info.IsPassword ? "" : info.Name,
-            enabled = info.IsEnabled, bounds = rect.IsEmpty ? null : new[] { rect.Left, rect.Top, rect.Right, rect.Bottom } };
+        return new {
+            ok = true,
+            session = Session.Current,
+            x,
+            y,
+            pid = info.ProcessId,
+            role = info.ControlType.ProgrammaticName.Substring(12),
+            name = info.IsPassword ? "" : info.Name,
+            automationId = Truncate(info.AutomationId, 80),
+            enabled = info.IsEnabled,
+            focused = info.HasKeyboardFocus,
+            value = ReadValue(element, info.IsPassword),
+            @checked = ReadChecked(element),
+            selected = ReadSelected(element),
+            bounds = rect.IsEmpty ? null : new[] { rect.Left, rect.Top, rect.Right, rect.Bottom }
+        };
     }
 
-    public static object Click(string id, int? expectedPid)
+    private static Target Verify(string id, int? expectedPid)
     {
         Target target;
         if (id == null || !targets.TryGetValue(id, out target))
@@ -138,8 +240,47 @@ internal sealed class ChildAutomation
             (!info.IsPassword && (info.Name ?? "") != target.name) || !Hit(target.element, target.x, target.y))
             throw new InvalidOperationException(Strings.ErrorMoved);
         Worker.CheckPoint(target.x, target.y, expectedPid);
-        targets.Clear();
-        Input.PointAt(target.x, target.y, true);
+        return target;
+    }
+
+    public static object Click(string id, int? expectedPid)
+    {
+        return Interact(id, "click", expectedPid);
+    }
+
+    public static object Interact(string id, string action, int? expectedPid, string text = null, bool clear = false)
+    {
+        Target target = Verify(id, expectedPid);
+        switch (action)
+        {
+            case "click":
+                Input.Click(target.x, target.y, "left", 1);
+                break;
+            case "double":
+                Input.Click(target.x, target.y, "left", 2);
+                break;
+            case "right":
+                Input.Click(target.x, target.y, "right", 1);
+                break;
+            case "focus":
+                try { target.element.SetFocus(); }
+                catch (InvalidOperationException) { Input.Click(target.x, target.y, "left", 1); }
+                catch (COMException) { Input.Click(target.x, target.y, "left", 1); }
+                break;
+            case "type":
+                if (string.IsNullOrEmpty(text) || text.Length > 4096)
+                    throw new ArgumentException(Strings.ErrorTextLength);
+                Input.Click(target.x, target.y, "left", 1);
+                if (clear)
+                {
+                    Input.Chord(new[] { "Ctrl+A" });
+                    Input.Chord(new[] { "Backspace" });
+                }
+                Input.Text(text);
+                break;
+            default:
+                throw new ArgumentException(Strings.ErrorOperation);
+        }
         return new { ok = true, session = Session.Current, x = target.x, y = target.y };
     }
 }

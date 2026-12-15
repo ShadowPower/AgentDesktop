@@ -40,16 +40,22 @@
   <data name="EnableSuccess" xml:space="preserve"><value>已啟用。請連線桌面。</value></data>
   <data name="EnableTitle" xml:space="preserve"><value>啟用 Windows 子工作階段</value></data>
   <data name="ErrorAgent" xml:space="preserve"><value>無效的 Agent 命令。</value></data>
+  <data name="ErrorBatchCount" xml:space="preserve"><value>批次請求需要包含 1 到 16 個動作。</value></data>
+  <data name="ErrorBatchNested" xml:space="preserve"><value>不允許巢狀 batch 動作。</value></data>
   <data name="ErrorBusy" xml:space="preserve"><value>管理程式暫時無法接受連線。</value></data>
   <data name="ErrorButton" xml:space="preserve"><value>滑鼠按鈕無效。</value></data>
   <data name="ErrorCapture" xml:space="preserve"><value>無法取得桌面裝置內容。</value></data>
   <data name="ErrorChanged" xml:space="preserve"><value>子工作階段已變更。</value></data>
   <data name="ErrorChord" xml:space="preserve"><value>請使用 1 到 8 個按鍵。</value></data>
+  <data name="ErrorClipboard" xml:space="preserve"><value>無法存取子桌面剪貼簿。</value></data>
+  <data name="ErrorClipboardLength" xml:space="preserve"><value>寫入剪貼簿的文字長度需在 0 到 8192 個 UTF-16 字元之間。</value></data>
   <data name="ErrorClosed" xml:space="preserve"><value>管理程式已關閉連線。</value></data>
   <data name="ErrorColor" xml:space="preserve"><value>請使用六位十六進位 RGB 色碼，容許誤差範圍為 0 到 255。</value></data>
   <data name="ErrorConnect" xml:space="preserve"><value>請先在 Agent Desktop 中連線至桌面。同時只能有一個用戶端連線。</value></data>
+  <data name="ErrorCoordSpace" xml:space="preserve"><value>coordSpace 僅支援 pixel 或 norm1000。</value></data>
   <data name="ErrorCoordinates" xml:space="preserve"><value>缺少 x 或 y。</value></data>
   <data name="ErrorDestination" xml:space="preserve"><value>缺少終點座標。</value></data>
+  <data name="ErrorDirection" xml:space="preserve"><value>捲動方向僅支援 up、down、left 或 right。</value></data>
   <data name="ErrorDisable" xml:space="preserve"><value>子工作階段仍然存在。</value></data>
   <data name="ErrorDisconnected" xml:space="preserve"><value>管理程式已中斷連線。</value></data>
   <data name="ErrorExists" xml:space="preserve"><value>子工作階段已存在。僅在恢復已中斷連線的工作階段時使用 --resume。</value></data>
@@ -64,6 +70,7 @@
   <data name="ErrorKey" xml:space="preserve"><value>Windows Forms 按鍵名稱無效。</value></data>
   <data name="ErrorLength" xml:space="preserve"><value>要求過長。</value></data>
   <data name="ErrorLogoff" xml:space="preserve"><value>需要已中斷連線的子工作階段 ID。</value></data>
+  <data name="ErrorMcpClient" xml:space="preserve"><value>不支援的 MCP 用戶端。可選 auto、all、codex、claude-code、claude-desktop、cursor 或 vscode。</value></data>
   <data name="ErrorMissingKeys" xml:space="preserve"><value>缺少按鍵。</value></data>
   <data name="ErrorMoved" xml:space="preserve"><value>目標已移動、變更或遭遮蔽。請重新檢查。</value></data>
   <data name="ErrorNoWindow" xml:space="preserve"><value>沒有前景視窗。</value></data>
@@ -75,6 +82,7 @@
   <data name="ErrorProgramElevation" xml:space="preserve"><value>此程式需要系統管理員權限。目前的要求無法自動提升權限。</value></data>
   <data name="ErrorProgramMissing" xml:space="preserve"><value>子桌面找不到程式。請檢查名稱或使用 .exe 檔案的絕對路徑。</value></data>
   <data name="ErrorRdp" xml:space="preserve"><value>RDP 已中斷連線，原因代碼 {0}。</value></data>
+  <data name="ErrorRegion" xml:space="preserve"><value>請提供螢幕範圍內的有效區域 x,y,width,height。</value></data>
   <data name="ErrorStale" xml:space="preserve"><value>工作階段 ID 已失效。</value></data>
   <data name="ErrorStopped" xml:space="preserve"><value>Agent 連線已停止。</value></data>
   <data name="ErrorSyntax" xml:space="preserve"><value>命令無效。請執行 AgentDesktop 或 AgentDesktop help 命令名稱。</value></data>
@@ -93,40 +101,53 @@
   <data name="HelpAttachTitle" xml:space="preserve"><value>連線至管理程式的 JSON 串流</value></data>
   <data name="HelpAudioBody" xml:space="preserve"><value>省略參數可查看裝置名稱、remote 和 muted。mute 靜音，unmute 取消靜音。僅可變更確認屬於目前子工作階段的遠端裝置。</value></data>
   <data name="HelpAudioTitle" xml:space="preserve"><value>檢視或切換子桌面的音訊</value></data>
-  <data name="HelpClickBody" xml:space="preserve"><value>移至目標位置，按下再放開滑鼠左鍵。</value></data>
-  <data name="HelpClickIdBody" xml:space="preserve"><value>使用最近一次 tree、find 或 observe 傳回的非空白 id。按一下前會再次檢查名稱、邊界、可見性及命中位置。若控制項移動、遭遮蔽或過期，則拒絕操作。</value></data>
+  <data name="HelpBatchBody" xml:space="preserve"><value>依序執行 1 到 16 個子桌面動作（不可巢狀 batch，累計等待/按住時間上限 10000 毫秒），遇到第一個錯誤即停止。傳入 JSON 陣列或使用 --stdin。可選 --screenshot 或 --observe 擷取最終狀態（搭配 --out FILE.png、--overwrite、--desktop、--max-width N、--max-height N、--norm1000）。</value></data>
+  <data name="HelpBatchTitle" xml:space="preserve"><value>批次執行一組動作</value></data>
+  <data name="HelpClickBody" xml:space="preserve"><value>移動到指定座標並按滑鼠左鍵。支援可選 --button left|right|middle、--count 1..3 與 --modifiers Ctrl+Shift。</value></data>
+  <data name="HelpClickIdBody" xml:space="preserve"><value>使用最近一次 tree、find 或 observe 傳回的非空 id。執行前會再次核對名稱、邊界、可見性與命中目標，失效或遭遮蔽時會拒絕。ID 在下次 tree/find/observe 前維持有效。</value></data>
   <data name="HelpClickIdTitle" xml:space="preserve"><value>依控制項 ID 按一下</value></data>
   <data name="HelpClickTitle" xml:space="preserve"><value>按一下左鍵</value></data>
+  <data name="HelpClipboardBody" xml:space="preserve"><value>讀取（最多 32768 字元）、寫入（0 到 8192 個 UTF-16 字元）或清空獨立的子桌面剪貼簿，不影響主要桌面剪貼簿。不帶參數為讀取，傳入文字或 --stdin 為寫入，--clear 為清空。</value></data>
+  <data name="HelpClipboardTitle" xml:space="preserve"><value>讀寫子桌面剪貼簿</value></data>
   <data name="HelpColors" xml:space="preserve"><value>RRGGBB 是不含 # 的六位十六進位色碼。TOLERANCE 是每個色彩通道容許的最大絕對誤差，範圍 0 至 255，預設 0。</value></data>
-  <data name="HelpCoordinates" xml:space="preserve"><value>以原始 PNG 的實體像素為準，左上角為 (0,0)。0 ≤ X &lt; width，0 ≤ Y &lt; height。</value></data>
+  <data name="HelpComputerBody" xml:space="preserve"><value>相容 OpenAI、Anthropic 與 Gemini Computer Use 的統一動作入口（screenshot、zoom、cursor_position、click、left_click、double_click、triple_click、right_click、middle_click、move、mouse_move、hover、left_mouse_down、left_mouse_up、drag、left_click_drag、scroll、type、keypress、key、hold_key、key_down、key_up、wait）。zoom 的 region 為 [x1,y1,x2,y2]（screenshot 為 [x,y,width,height]）。CLI 參數支援 --x、--y、--end-x、--end-y、--button、--count、--modifiers、--direction、--amount、--dx、--dy、--text、--keys、--duration、--region、--max-width、--max-height、--out、--overwrite、--norm1000、--coord-space；JSON 亦支援 coordinate、start_coordinate、path 與 actions[]（1..16 步，可選 screenshot/observe）。</value></data>
+  <data name="HelpComputerTitle" xml:space="preserve"><value>統一 Computer Use 動作入口</value></data>
+  <data name="HelpCoordinates" xml:space="preserve"><value>預設使用桌面原始實體像素，左上角為 (0,0)，範圍 0 &lt;= X &lt; width、0 &lt;= Y &lt; height。加 --norm1000 或 --coord-space norm1000（JSON 中 coordSpace="norm1000"）可改用 0..1000 正規化座標。</value></data>
   <data name="HelpDisableBody" xml:space="preserve"><value>需要系統管理員權限。請先確認所有使用者都不再需要子工作階段。不會自動登出。</value></data>
   <data name="HelpDisableTitle" xml:space="preserve"><value>停用系統子工作階段功能</value></data>
-  <data name="HelpDoubleBody" xml:space="preserve"><value>在相同位置快速按兩下滑鼠左鍵。</value></data>
+  <data name="HelpDoubleBody" xml:space="preserve"><value>在同一位置連續傳送兩次左鍵點擊。支援可選 --modifiers Ctrl+Shift。</value></data>
+  <data name="HelpDoubleIdBody" xml:space="preserve"><value>連按兩下最近一次 tree、find 或 observe 傳回的已驗證 UI Automation 控制項 ID。</value></data>
+  <data name="HelpDoubleIdTitle" xml:space="preserve"><value>連按兩下已驗證控制項</value></data>
   <data name="HelpDoubleTitle" xml:space="preserve"><value>按兩下左鍵</value></data>
-  <data name="HelpDragBody" xml:space="preserve"><value>在起點按下左鍵，分 16 步移至終點後放開。起點和終點都必須位於螢幕內。</value></data>
+  <data name="HelpDragBody" xml:space="preserve"><value>按住左鍵（或 --button right|middle）分步移動到終點後放開，起終點都必須在螢幕內。JSON attach/MCP 亦支援包含多個 x/y 座標物件的 path 陣列。</value></data>
   <data name="HelpDragTitle" xml:space="preserve"><value>按住左鍵拖曳</value></data>
   <data name="HelpEnableBody" xml:space="preserve"><value>需要系統管理員權限。僅供首次設定使用。重新登入前 Windows 可能會要求驗證。</value></data>
   <data name="HelpEnableTitle" xml:space="preserve"><value>啟用系統子工作階段功能</value></data>
   <data name="HelpExamples" xml:space="preserve"><value>範例</value></data>
   <data name="HelpExitCodes" xml:space="preserve"><value>重新導向輸出使用 UTF-8 JSON。結束代碼 0 成功，1 為本機錯誤，見 stderr，2 為單次要求失敗，見 stdout。長連線請逐一檢查 ok。重複操作前先確認結果。</value></data>
-  <data name="HelpFindBody" xml:space="preserve"><value>比對 UIA 名稱中的部分字串，不區分大小寫。預設搜尋前景視窗，加上 desktop 可搜尋整個桌面。按一下前請確認角色、名稱及是否遭遮蔽。</value></data>
-  <data name="HelpFindColorBody" xml:space="preserve"><value>預設搜尋全螢幕。限定區域時先填容許誤差，再填左上角座標和寬高，整個區域必須在螢幕內。傳回符合的像素數 count、外框 bounds [左,上,右,下) 及最靠近外框中心的符合像素。找不到時 count=0，座標為 null。同色可能對應多個目標，點選前請核對螢幕擷取畫面。</value></data>
+  <data name="HelpFindBody" xml:space="preserve"><value>依 UIA 名稱不分大小寫子字串搜尋控制項。預設僅搜尋目前視窗，加 desktop 或 --desktop 搜尋所有視窗。支援 --role ROLE 與 --max-nodes N（1..1000）。請核對 role 與 name 避免歧義。</value></data>
+  <data name="HelpFindColorBody" xml:space="preserve"><value>在全螢幕或指定區域搜尋顏色，可用位置參數 TOLERANCE X Y WIDTH HEIGHT，或命名參數 --tolerance N 與 --region X,Y,W,H。區域必須位於螢幕內。傳回 count、bounds [left,top,right,bottom) 與最接近中心的相符像素；找不到傳回 count=0 與空座標。</value></data>
   <data name="HelpFindColorTitle" xml:space="preserve"><value>在螢幕或選取範圍內尋找顏色</value></data>
   <data name="HelpFindTitle" xml:space="preserve"><value>依名稱尋找控制項</value></data>
   <data name="HelpFocusBody" xml:space="preserve"><value>使用 windows 傳回的十進位 hwnd。最小化的視窗會還原。若 Windows 阻止切換，將傳回錯誤。</value></data>
+  <data name="HelpFocusIdBody" xml:space="preserve"><value>將鍵盤焦點移至最近一次 tree、find 或 observe 傳回的已驗證 UI Automation 控制項 ID。</value></data>
+  <data name="HelpFocusIdTitle" xml:space="preserve"><value>聚焦已驗證控制項</value></data>
   <data name="HelpFocusTitle" xml:space="preserve"><value>切換至指定視窗</value></data>
   <data name="HelpFullscreen" xml:space="preserve"><value>自繪介面或遊戲可先用 screenshot、find-color 和 wait-pixel 觀察，再用 move-by 或 scan 操作。建議使用無邊框全螢幕。獨佔繪圖、受保護畫面或原始輸入可能限制擷取和操作，請檢查畫面變化。</value></data>
   <data name="HelpGuards" xml:space="preserve"><value>請先在管理程式中連線至桌面。末尾可加 --session 和 --pid，核對 info 傳回的子工作階段 ID 和前景 PID。若有位置參數 SESSION，請與 --session 擇一。核對失敗請重新觀察。遇到 input_restricted 可使用預覽或已提升權限的終端機。</value></data>
+  <data name="HelpHScrollBody" xml:space="preserve"><value>移動到 X Y 後水平捲動。正數向右，負數向左。每格 120，絕對值範圍 1 到 12000。</value></data>
+  <data name="HelpHScrollTitle" xml:space="preserve"><value>水平捲動</value></data>
   <data name="HelpHoldBody" xml:space="preserve"><value>依序傳送虛擬鍵，維持 1 至 10000 毫秒，再反向放開。期間監測前景處理程序。請勿包含已按下的鍵。要在按住期間穿插操作，請用 keydown 和 keyup。</value></data>
   <data name="HelpHoldTitle" xml:space="preserve"><value>定時按住按鍵或組合鍵</value></data>
   <data name="HelpHotkeyBody" xml:space="preserve"><value>與 key 相同。每組最多八個按鍵。若要連續傳送多組快速鍵，請分別執行。</value></data>
   <data name="HelpHotkeyTitle" xml:space="preserve"><value>傳送快速鍵</value></data>
   <data name="HelpIndex" xml:space="preserve"><value>命令清單    檢視詳細說明</value></data>
+  <data name="HelpIndexFooter" xml:space="preserve"><value>快速上手：先在 DesktopManager 中連線子桌面，再用 info 或 observe 檢視狀態。執行 AgentDesktop &lt;command&gt; --help 檢視命令完整參數，AgentDesktop schema [command] 匯出機器可讀說明，AgentDesktop attach --help 檢視 JSON Lines 長連線協定，AgentDesktop mcp --help 啟動或一鍵安裝內建 MCP 服務。</value></data>
   <data name="HelpInfoBody" xml:space="preserve"><value>傳回 session、width、height、mouseX、mouseY、pid、process、視窗類別和邊界。輸入前請確認前景應用程式，變更解析度後請重新讀取。 workerElevated 和 foregroundElevated 表示操作程序和前景程序是否為系統管理員。無法查詢時 foregroundElevated 為 null。CLI 沿用目前終端機的權限。inputRestricted 為 true 表示此視窗限制輸入。</value></data>
   <data name="HelpInfoTitle" xml:space="preserve"><value>讀取螢幕大小和前景應用程式</value></data>
-  <data name="HelpInspectBody" xml:space="preserve"><value>讀取指定位置元素的 name、role、pid、enabled 和 bounds。不會移動滑鼠或按下按鈕。</value></data>
+  <data name="HelpInspectBody" xml:space="preserve"><value>不移動滑鼠，傳回指定像素下控制項的 name、role、automationId、PID、enabled、focused、value（密碼框省略）、checked、selected 與 bounds。</value></data>
   <data name="HelpInspectTitle" xml:space="preserve"><value>檢查指定座標的控制項</value></data>
-  <data name="HelpJson" xml:space="preserve"><value>使用 UTF-8 JSON Lines。先讀取 ready，每行一個要求，最多 65536 個字元。逐一檢查 ok，失敗時讀取 error 和選用的 code。可加整數 session 和 pid 核對子工作階段及前景處理程序。擷取畫面在 png 欄位傳回 Base64，省略 file。關閉輸入前先放開按鍵。參數類型見 schema COMMAND。</value></data>
+  <data name="HelpJson" xml:space="preserve"><value>傳送 UTF-8 JSON Lines。先讀取 ready，再每行傳送一條請求（上限 65536 字元）。每條回應都要檢查 ok；為 false 時檢視 error 與 code。可選整數 session 與 pid 用於核對子工作階段 ID 與前景 PID；可選 coordSpace="norm1000" 改用 0..1000 座標。按鍵命令接受 keys（字串或陣列）或相容欄位 name；等待/按住命令同時相容 duration 與 timeout。亦支援 op="batch" 與 op="computer"。擷圖會傳回 base64 png 欄位取代 file。EOF 前請放開持續按鍵。使用 schema COMMAND 檢視參數型別。</value></data>
   <data name="HelpKeyBody" xml:space="preserve"><value>依指定順序按下，再依相反順序放開。可用加號或空格分隔。每次只傳送一組按鍵。</value></data>
   <data name="HelpKeyNames" xml:space="preserve"><value>用 + 連接 1 至 8 個 Windows Forms Keys 鍵名。常用鍵名有</value></data>
   <data name="HelpKeyTitle" xml:space="preserve"><value>按一下按鍵或組合鍵</value></data>
@@ -134,25 +155,31 @@
   <data name="HelpKeydownTitle" xml:space="preserve"><value>按住一個或多個按鍵</value></data>
   <data name="HelpKeyupBody" xml:space="preserve"><value>依相反順序放開組合鍵。請使用與 keydown 相同的按鍵名稱。</value></data>
   <data name="HelpKeyupTitle" xml:space="preserve"><value>放開一個或多個按鍵</value></data>
-  <data name="HelpLiftBody" xml:space="preserve"><value>使用 left 或 right。移至目標座標後放開，與 press 搭配使用。</value></data>
+  <data name="HelpLiftBody" xml:space="preserve"><value>移動到目標座標並放開 left、right 或 middle 鍵，配合 press 使用。</value></data>
   <data name="HelpLiftTitle" xml:space="preserve"><value>放開滑鼠按鈕</value></data>
   <data name="HelpLogoffBody" xml:space="preserve"><value>僅接受目前已中斷連線的子工作階段 ID。這會關閉其中的應用程式，未儲存的資料可能遺失。僅在使用者明確要求登出時執行。</value></data>
   <data name="HelpLogoffTitle" xml:space="preserve"><value>登出已中斷連線的子工作階段</value></data>
+  <data name="HelpMcpBody" xml:space="preserve"><value>不帶子命令時，透過 stdio 執行零相依 Model Context Protocol (MCP) 服務，擷圖以原生 MCP 影像區塊傳回（加 --norm1000 或 --coord-space norm1000 改用 0..1000 座標）。每次工具呼叫後釋放管道，不阻擋單次 CLI 命令，同時子桌面 Worker 維持常駐。暴露 15 個工具：desktop_computer、desktop_info、desktop_screenshot、desktop_observe、desktop_tree、desktop_control、desktop_click、desktop_drag、desktop_scroll、desktop_keyboard、desktop_batch、desktop_run、desktop_windows、desktop_clipboard、desktop_pixel。使用 mcp install [auto|codex|claude-code|claude-desktop|cursor|vscode|all] [--norm1000|--coord-space pixel|norm1000] [--workspace DIR] 可一鍵寫入用戶端設定，mcp uninstall 移除設定，mcp config 僅輸出設定片段。</value></data>
+  <data name="HelpMcpTitle" xml:space="preserve"><value>執行或設定 stdio MCP 服務</value></data>
+  <data name="HelpMiddleBody" xml:space="preserve"><value>移動到指定座標並按下滑鼠中鍵。支援可選 --modifiers Ctrl+Shift。</value></data>
+  <data name="HelpMiddleTitle" xml:space="preserve"><value>中鍵點擊</value></data>
   <data name="HelpMoveBody" xml:space="preserve"><value>只移動滑鼠，不按下任何按鍵。在目標位置稍候，再擷取畫面確認停留效果。</value></data>
   <data name="HelpMoveByBody" xml:space="preserve"><value>DX、DY 為 Windows 相對移動量，範圍 -32767 至 32767，正值向右、向下。加速、螢幕邊緣和指標鎖定會影響實際位置 mouseX、mouseY。精確定位請用 move。</value></data>
   <data name="HelpMoveByTitle" xml:space="preserve"><value>相對移動滑鼠</value></data>
   <data name="HelpMoveTitle" xml:space="preserve"><value>移動滑鼠並停留</value></data>
-  <data name="HelpNodes" xml:space="preserve"><value>nodes 包含 index、parent、role、name、enabled、bounds [左,上,右,下]，不含右側與下方邊界。非空白的 id、x、y 表示已通過命中測試的候選位置。下次查詢、重新連線或成功按一下後，舊 ID 會失效。truncated 表示已達掃描上限。</value></data>
-  <data name="HelpObserveBody" xml:space="preserve"><value>先將全螢幕的原始 PNG 儲存為新檔案，再讀取前景視窗的控制項樹。加上 desktop 可涵蓋整個桌面。畫面與控制項樹依序取得，介面變動後請重新觀察。</value></data>
+  <data name="HelpNodes" xml:space="preserve"><value>nodes 包含 index、parent、role、name、automationId、enabled、focused、value、checked、selected 與 bounds [left,top,right,bottom)。非空 id、x、y 表示通過命中測試的可操作控制項。重新執行 tree、find、observe 或重新連線後舊 ID 會失效。truncated 表示達到掃描上限。</value></data>
+  <data name="HelpObserveBody" xml:space="preserve"><value>儲存螢幕 PNG 至新路徑（加 --overwrite 可覆寫）並讀取目前焦點視窗控制項樹。加 desktop 或 --desktop 掃描全桌面。支援 --role ROLE、--max-nodes N（1..1000）、--region X,Y,W,H、--max-width N 與 --max-height N。擷圖與控制項樹依序擷取，畫面變更後請重新觀察。</value></data>
   <data name="HelpObserveTitle" xml:space="preserve"><value>擷取畫面並分析控制項</value></data>
   <data name="HelpPixelBody" xml:space="preserve"><value>直接取樣一個點，省去全螢幕編碼。rgb 傳回六位大寫十六進位色碼。</value></data>
   <data name="HelpPixelTitle" xml:space="preserve"><value>讀取單一像素的顏色</value></data>
-  <data name="HelpPressBody" xml:space="preserve"><value>BUTTON 使用 left 或 right。持續按住後可使用 move，再用 lift 放開。發生錯誤時請用 release。</value></data>
+  <data name="HelpPressBody" xml:space="preserve"><value>BUTTON 為 left、right 或 middle。在命令間維持按住狀態，配合 move 與 lift 使用，異常中斷後可用 release 釋放。</value></data>
   <data name="HelpPressTitle" xml:space="preserve"><value>按住滑鼠按鈕</value></data>
   <data name="HelpReleaseBody" xml:space="preserve"><value>檢查子桌面目前按下的虛擬鍵和工具記錄的按鍵，傳送放開事件。released 會列出虛擬鍵碼。鎖定鍵的開關狀態維持不變。</value></data>
   <data name="HelpReleaseTitle" xml:space="preserve"><value>放開所有按鍵和滑鼠按鈕</value></data>
   <data name="HelpReturns" xml:space="preserve"><value>成功時傳回 {0}。</value></data>
-  <data name="HelpRightBody" xml:space="preserve"><value>移動後按一下滑鼠右鍵。使用 tree desktop 檢視快顯功能表。</value></data>
+  <data name="HelpRightBody" xml:space="preserve"><value>傳送右鍵點擊。支援可選 --modifiers Ctrl+Shift。快顯功能表可用 tree desktop 檢視。</value></data>
+  <data name="HelpRightIdBody" xml:space="preserve"><value>以右鍵點擊最近一次 tree、find 或 observe 傳回的已驗證 UI Automation 控制項 ID。</value></data>
+  <data name="HelpRightIdTitle" xml:space="preserve"><value>右鍵點擊已驗證控制項</value></data>
   <data name="HelpRightTitle" xml:space="preserve"><value>按一下右鍵</value></data>
   <data name="HelpRunBody" xml:space="preserve"><value>先在管理程式中連線至桌面。指定程式名稱（可省略 .exe）或絕對路徑。子桌面依序在系統目錄、Windows 目錄、App Paths 和 PATH 中尋找程式，工作目錄為使用者家目錄。參數分開傳入，含空格時加引號。網址和檔案作為參數交給程式，不經過命令解譯器。&#10;可在 -- 前用 --session ID 和 --pid PID 核對 info 中的子工作階段和目前的前景處理程序。-- 後的參數全部原樣傳給程式，包括 --pid 和 --session。使用 attach 時傳入 program 和選用的字串陣列 args。請勿在命令列傳入密碼等敏感資訊。</value></data>
   <data name="HelpRunResult" xml:space="preserve"><value>啟動權限與呼叫端終端機一致。建立處理程序後立即傳回初始 pid 和處理程序名稱。視窗可能稍後出現，單一執行個體的應用程式也可能由現有處理程序接手。輸入前用 wait 處理程序名稱（不含 .exe）、windows 或 info 確認目標。常見錯誤有 program_not_found、elevation_required 和 launch_failed。</value></data>
@@ -161,38 +188,54 @@
   <data name="HelpScanTitle" xml:space="preserve"><value>用掃描碼傳送按鍵</value></data>
   <data name="HelpSchemaBody" xml:space="preserve"><value>無須連線至管理程式。省略 COMMAND 匯出全部命令。每項含用法、說明、範例、傳回欄位及桌面參數。requests 為對應的 attach 要求，本機命令為 null。檔案路徑只在本機使用。桌面要求均可附加整數 session、pid 進行核對。</value></data>
   <data name="HelpSchemaTitle" xml:space="preserve"><value>匯出機器可讀的命令說明</value></data>
-  <data name="HelpScreenshotBody" xml:space="preserve"><value>請指定尚未存在的檔案。輸出為全螢幕無損 PNG，保留原始尺寸，不含標註及滑鼠指標。傳回 file、width、height、session。</value></data>
+  <data name="HelpScreenshotBody" xml:space="preserve"><value>指定儲存路徑（加 --overwrite 允許覆寫既有檔案）。可選 --region X,Y,W,H 局部裁切，--max-width/--max-height 等比縮放。傳回 file、width、height、imageWidth、imageHeight、region 與 session。</value></data>
   <data name="HelpScreenshotTitle" xml:space="preserve"><value>儲存原始大小的無損截圖</value></data>
-  <data name="HelpScrollBody" xml:space="preserve"><value>先將滑鼠移至 X Y。DELTA 為整數，正數向上、負數向下。每格 120，絕對值範圍為 1 至 12000。</value></data>
+  <data name="HelpScrollBody" xml:space="preserve"><value>移動到 X Y 後捲動。正數向上，負數向下（每格 120，範圍 -12000..12000）。亦支援 --direction up|down|left|right --amount N 或 --dx/--dy。</value></data>
   <data name="HelpScrollTitle" xml:space="preserve"><value>捲動滑鼠滾輪</value></data>
   <data name="HelpServeBody" xml:space="preserve"><value>僅在未使用圖形管理程式時執行。--resume 可恢復已中斷連線的桌面，--ask-once 會顯示本機密碼視窗，並支援 reconnect 要求。標準輸入結束後即中斷連線。</value></data>
   <data name="HelpServeTitle" xml:space="preserve"><value>獨立執行子工作階段代理程式</value></data>
+  <data name="HelpSleepBody" xml:space="preserve"><value>等待 0 到 10000 毫秒，期間持續檢查可選的 --pid 前景守衛。</value></data>
+  <data name="HelpSleepTitle" xml:space="preserve"><value>等待指定毫秒數</value></data>
   <data name="HelpStatusBody" xml:space="preserve"><value>無須連線至管理程式。child=-1 表示沒有子工作階段。childState=0 表示執行中，4 表示已中斷連線。登出後重建的 ID 可能不同。</value></data>
   <data name="HelpStatusTitle" xml:space="preserve"><value>查詢子工作階段狀態</value></data>
-  <data name="HelpTextBody" xml:space="preserve"><value>輸入 1 至 4096 個 UTF-16 單元，無須剪貼簿或輸入法。請先檢查焦點。含空格請加引號，輸入字面值 --help 請用 text -- --help。換行用 key Return。請勿把密碼放入命令列。</value></data>
+  <data name="HelpTextBody" xml:space="preserve"><value>直接輸入 1 到 4096 個 UTF-16 字元，不經過輸入法或剪貼簿。支援 --stdin 從標準輸入讀取。輸入前請先確認焦點。字面參數請用 text -- --help。避免在命令列傳入密碼。</value></data>
   <data name="HelpTextTitle" xml:space="preserve"><value>直接輸入中文或其他文字</value></data>
-  <data name="HelpTreeBody" xml:space="preserve"><value>預設檢查前景視窗。加上 desktop 可包含其他視窗、工作列和快顯功能表。index 和 parent 表示階層關係。自繪介面可能需要擷取畫面。</value></data>
+  <data name="HelpTreeBody" xml:space="preserve"><value>讀取前景視窗的 UI Automation 控制項樹。加 desktop 或 --desktop 包含右鍵選單、工作列和其他視窗。支援 --role ROLE 與 --max-nodes N（1..1000）。index 與 parent 表示階層關係。自繪介面請搭配擷圖。</value></data>
   <data name="HelpTreeTitle" xml:space="preserve"><value>列出 UI 自動化樹</value></data>
-  <data name="HelpWaitBody" xml:space="preserve"><value>請輸入處理程序名稱，不含 .exe。預設等候 3000 毫秒，範圍為 0 至 10000。等候期間其他要求會排隊。</value></data>
-  <data name="HelpWaitPixelBody" xml:space="preserve"><value>立即取樣，隨後約每 40 毫秒檢查一次。指定 MS 前先填容許誤差。預設等候 3000 毫秒，範圍 0 至 10000。逾時傳回 ok=false、code=timeout、最後的 rgb 和 elapsedMs。同一通道的要求依序執行。</value></data>
+  <data name="HelpTripleBody" xml:space="preserve"><value>在同一位置連續傳送三次左鍵點擊，常用於選取整行或整段文字。支援可選 --modifiers Ctrl+Shift。</value></data>
+  <data name="HelpTripleTitle" xml:space="preserve"><value>三連擊</value></data>
+  <data name="HelpTypeBody" xml:space="preserve"><value>text 的別名。直接輸入 1 到 4096 個 UTF-16 字元，不經過輸入法或剪貼簿。支援 --stdin。</value></data>
+  <data name="HelpTypeIdBody" xml:space="preserve"><value>點擊已驗證的 UI Automation 控制項 ID 並輸入 Unicode 文字。可加 --clear 先全選清空，或用 --stdin 從標準輸入讀取文字。</value></data>
+  <data name="HelpTypeIdTitle" xml:space="preserve"><value>向已驗證控制項輸入文字</value></data>
+  <data name="HelpTypeTitle" xml:space="preserve"><value>輸入 Unicode 文字</value></data>
+  <data name="HelpWaitBody" xml:space="preserve"><value>處理程序名稱不含 .exe。逾時毫秒數可用位置參數 MS 或 --timeout MS（0..10000，預設 3000）。等待期間會阻擋同一通道的後續請求。</value></data>
+  <data name="HelpWaitPixelBody" xml:space="preserve"><value>立即取樣並約每 40 毫秒輪詢一次。可依位置傳入 TOLERANCE 與 MS，或使用 --tolerance N 與 --timeout MS（0..10000，預設 3000）。逾時傳回 ok=false、code=timeout、最後一次 rgb 與 elapsedMs。此通道請求依序等待。</value></data>
   <data name="HelpWaitPixelTitle" xml:space="preserve"><value>等候像素變色</value></data>
   <data name="HelpWaitTitle" xml:space="preserve"><value>等待前景應用程式</value></data>
   <data name="HelpWindowsBody" xml:space="preserve"><value>列出子桌面中有標題的頂層視窗，包含 hwnd、處理程序、標題、最小化及前景狀態。</value></data>
   <data name="HelpWindowsTitle" xml:space="preserve"><value>列出可見視窗</value></data>
   <data name="HelpWire" xml:space="preserve"><value>適用於 attach 或 serve 的 JSON 要求</value></data>
   <data name="HistoryAudio" xml:space="preserve"><value>查詢音訊狀態</value></data>
+  <data name="HistoryBatch" xml:space="preserve"><value>批次執行（{0} 個動作）</value></data>
   <data name="HistoryCapture" xml:space="preserve"><value>擷取桌面畫面</value></data>
   <data name="HistoryClick" xml:space="preserve"><value>按一下 {0}</value></data>
   <data name="HistoryClickId" xml:space="preserve"><value>按一下控制項 {0}</value></data>
+  <data name="HistoryClipboardClear" xml:space="preserve"><value>清空子桌面剪貼簿</value></data>
+  <data name="HistoryClipboardRead" xml:space="preserve"><value>讀取子桌面剪貼簿</value></data>
+  <data name="HistoryClipboardWrite" xml:space="preserve"><value>寫入子桌面剪貼簿（{0} 個字元）</value></data>
+  <data name="HistoryComputer" xml:space="preserve"><value>Computer 動作 {0}</value></data>
   <data name="HistoryDesktop" xml:space="preserve"><value>整個桌面</value></data>
   <data name="HistoryDouble" xml:space="preserve"><value>按兩下 {0}</value></data>
+  <data name="HistoryDoubleId" xml:space="preserve"><value>連按兩下控制項 {0}</value></data>
   <data name="HistoryDown" xml:space="preserve"><value>向下捲動 {0} ({1})</value></data>
   <data name="HistoryDrag" xml:space="preserve"><value>拖曳 {0} → {1}</value></data>
   <data name="HistoryFind" xml:space="preserve"><value>尋找控制項 {0}</value></data>
   <data name="HistoryFindColor" xml:space="preserve"><value>尋找顏色 {0}</value></data>
   <data name="HistoryFocus" xml:space="preserve"><value>切換至視窗 {0}</value></data>
+  <data name="HistoryFocusId" xml:space="preserve"><value>聚焦控制項 {0}</value></data>
   <data name="HistoryForeground" xml:space="preserve"><value>前景視窗</value></data>
   <data name="HistoryHold" xml:space="preserve"><value>按住 {0} 共 {1} 毫秒</value></data>
+  <data name="HistoryHorizontalScroll" xml:space="preserve"><value>在 {1} 水平捲動 {0}</value></data>
   <data name="HistoryInfo" xml:space="preserve"><value>讀取桌面資訊</value></data>
   <data name="HistoryInspect" xml:space="preserve"><value>檢查座標 {0}</value></data>
   <data name="HistoryKey" xml:space="preserve"><value>按一下 {0}</value></data>
@@ -200,6 +243,8 @@
   <data name="HistoryKeyUp" xml:space="preserve"><value>放開 {0}</value></data>
   <data name="HistoryLeft" xml:space="preserve"><value>左鍵</value></data>
   <data name="HistoryLift" xml:space="preserve"><value>放開滑鼠{0} ({1})</value></data>
+  <data name="HistoryMiddle" xml:space="preserve"><value>中鍵</value></data>
+  <data name="HistoryMiddleClick" xml:space="preserve"><value>中鍵點擊 {0}</value></data>
   <data name="HistoryMove" xml:space="preserve"><value>移動滑鼠到 {0}</value></data>
   <data name="HistoryMute" xml:space="preserve"><value>靜音</value></data>
   <data name="HistoryObserve" xml:space="preserve"><value>擷取並分析{0}</value></data>
@@ -208,10 +253,15 @@
   <data name="HistoryRelative" xml:space="preserve"><value>相對移動滑鼠 {0}, {1}</value></data>
   <data name="HistoryRight" xml:space="preserve"><value>右鍵</value></data>
   <data name="HistoryRightClick" xml:space="preserve"><value>按右鍵 {0}</value></data>
+  <data name="HistoryRightId" xml:space="preserve"><value>右鍵點擊控制項 {0}</value></data>
   <data name="HistoryRun" xml:space="preserve"><value>啟動 {0}</value></data>
   <data name="HistoryScan" xml:space="preserve"><value>以掃描碼按住 {0} 共 {1} 毫秒</value></data>
+  <data name="HistoryScrollDirection" xml:space="preserve"><value>在 {1} 向 {0} 捲動</value></data>
+  <data name="HistorySleep" xml:space="preserve"><value>等待 {0} 毫秒</value></data>
   <data name="HistoryText" xml:space="preserve"><value>輸入文字（{0} 個字元）</value></data>
   <data name="HistoryTree" xml:space="preserve"><value>讀取控制項樹 {0}</value></data>
+  <data name="HistoryTriple" xml:space="preserve"><value>三連擊 {0}</value></data>
+  <data name="HistoryTypeId" xml:space="preserve"><value>向控制項 {0} 輸入文字（{1} 個字元）</value></data>
   <data name="HistoryUnmute" xml:space="preserve"><value>取消靜音</value></data>
   <data name="HistoryUp" xml:space="preserve"><value>向上捲動 {0} ({1})</value></data>
   <data name="HistoryWait" xml:space="preserve"><value>等待前景應用程式 {0}</value></data>
@@ -223,6 +273,7 @@
   <data name="InvalidResponse" xml:space="preserve"><value>無效回應</value></data>
   <data name="KeyboardHint" xml:space="preserve"><value>鍵盤輸入會送至子桌面。按一下其他控制項可結束輸入。</value></data>
   <data name="LoginCanceled" xml:space="preserve"><value>已取消登入</value></data>
+  <data name="McpNoClientsDetected" xml:space="preserve"><value>未偵測到已安裝的 MCP 用戶端設定目錄。請明確指定目標用戶端，例如：AgentDesktop mcp install codex</value></data>
   <data name="Mute" xml:space="preserve"><value>子桌面靜音</value></data>
   <data name="NoFrame" xml:space="preserve"><value>畫面無法使用</value></data>
   <data name="Occupied" xml:space="preserve"><value>其他處理程序正在使用桌面</value></data>

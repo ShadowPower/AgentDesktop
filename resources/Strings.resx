@@ -40,16 +40,22 @@
   <data name="EnableSuccess" xml:space="preserve"><value>Enabled. Connect to start.</value></data>
   <data name="EnableTitle" xml:space="preserve"><value>Enable Windows child sessions</value></data>
   <data name="ErrorAgent" xml:space="preserve"><value>Invalid Agent command.</value></data>
+  <data name="ErrorBatchCount" xml:space="preserve"><value>Provide 1 to 16 actions in a batch.</value></data>
+  <data name="ErrorBatchNested" xml:space="preserve"><value>Nested batch actions are not allowed.</value></data>
   <data name="ErrorBusy" xml:space="preserve"><value>Manager is not accepting agents.</value></data>
   <data name="ErrorButton" xml:space="preserve"><value>Invalid mouse button.</value></data>
   <data name="ErrorCapture" xml:space="preserve"><value>No desktop DC.</value></data>
   <data name="ErrorChanged" xml:space="preserve"><value>Child session changed.</value></data>
   <data name="ErrorChord" xml:space="preserve"><value>Use 1 to 8 keys.</value></data>
+  <data name="ErrorClipboard" xml:space="preserve"><value>Could not access the child desktop clipboard.</value></data>
+  <data name="ErrorClipboardLength" xml:space="preserve"><value>Provide 0 to 8192 UTF-16 code units when writing the clipboard.</value></data>
   <data name="ErrorClosed" xml:space="preserve"><value>Manager closed the connection.</value></data>
   <data name="ErrorColor" xml:space="preserve"><value>Use six RGB hex digits and a tolerance from 0 to 255.</value></data>
   <data name="ErrorConnect" xml:space="preserve"><value>Connect a desktop in DesktopManager. Only one client can attach.</value></data>
+  <data name="ErrorCoordSpace" xml:space="preserve"><value>Use pixel or norm1000 for coordSpace.</value></data>
   <data name="ErrorCoordinates" xml:space="preserve"><value>Missing x or y.</value></data>
   <data name="ErrorDestination" xml:space="preserve"><value>Missing destination.</value></data>
+  <data name="ErrorDirection" xml:space="preserve"><value>Use up, down, left or right for scroll direction.</value></data>
   <data name="ErrorDisable" xml:space="preserve"><value>Child still exists.</value></data>
   <data name="ErrorDisconnected" xml:space="preserve"><value>Manager disconnected.</value></data>
   <data name="ErrorExists" xml:space="preserve"><value>Child already exists. Use --resume only for your disconnected session.</value></data>
@@ -64,6 +70,7 @@
   <data name="ErrorKey" xml:space="preserve"><value>Invalid Windows Forms key name.</value></data>
   <data name="ErrorLength" xml:space="preserve"><value>Request too long.</value></data>
   <data name="ErrorLogoff" xml:space="preserve"><value>Expected the ID of your disconnected child.</value></data>
+  <data name="ErrorMcpClient" xml:space="preserve"><value>Unknown MCP client. Use auto, all, codex, claude-code, claude-desktop, cursor or vscode.</value></data>
   <data name="ErrorMissingKeys" xml:space="preserve"><value>Missing keys.</value></data>
   <data name="ErrorMoved" xml:space="preserve"><value>Target moved, changed or is obscured. Inspect again.</value></data>
   <data name="ErrorNoWindow" xml:space="preserve"><value>No foreground window.</value></data>
@@ -75,6 +82,7 @@
   <data name="ErrorProgramElevation" xml:space="preserve"><value>This program requires administrator privileges. Agent Desktop cannot elevate this request.</value></data>
   <data name="ErrorProgramMissing" xml:space="preserve"><value>Program not found on the child desktop. Check its name or use the absolute path to the .exe.</value></data>
   <data name="ErrorRdp" xml:space="preserve"><value>RDP disconnected, reason {0}.</value></data>
+  <data name="ErrorRegion" xml:space="preserve"><value>Provide a valid on-screen region as x,y,width,height.</value></data>
   <data name="ErrorStale" xml:space="preserve"><value>Stale session ID.</value></data>
   <data name="ErrorStopped" xml:space="preserve"><value>Agent access stopped.</value></data>
   <data name="ErrorSyntax" xml:space="preserve"><value>Invalid command. Run AgentDesktop.exe --help or help COMMAND.</value></data>
@@ -93,40 +101,53 @@
   <data name="HelpAttachTitle" xml:space="preserve"><value>Open a JSON Lines client</value></data>
   <data name="HelpAudioBody" xml:space="preserve"><value>No argument returns name, remote and muted. Use mute or unmute. Only a recognized remote endpoint belonging to the child may be changed.</value></data>
   <data name="HelpAudioTitle" xml:space="preserve"><value>Query or mute redirected audio</value></data>
-  <data name="HelpClickBody" xml:space="preserve"><value>Move to a point and send left button down and up.</value></data>
-  <data name="HelpClickIdBody" xml:space="preserve"><value>Use a non-null id from the latest tree, find or observe. Checks name, bounds, visibility and hit target again. Stale or obscured targets fail.</value></data>
+  <data name="HelpBatchBody" xml:space="preserve"><value>Run 1 to 16 desktop actions in order (non-nested, max 10000 ms cumulative wait/hold budget) and stop on the first error. Pass a JSON array or use --stdin. Optional --screenshot or --observe captures the final state (use --out FILE.png, --overwrite, --desktop, --max-width N, --max-height N, --norm1000).</value></data>
+  <data name="HelpBatchTitle" xml:space="preserve"><value>Run a sequence of actions</value></data>
+  <data name="HelpClickBody" xml:space="preserve"><value>Move to a point and send left button down and up. Supports optional --button left|right|middle, --count 1..3 and --modifiers Ctrl+Shift.</value></data>
+  <data name="HelpClickIdBody" xml:space="preserve"><value>Use a non-null id from the latest tree, find or observe. Checks name, bounds, visibility and hit target again. Stale or obscured targets fail. IDs stay valid until the next tree/find/observe.</value></data>
   <data name="HelpClickIdTitle" xml:space="preserve"><value>Click a verified element</value></data>
   <data name="HelpClickTitle" xml:space="preserve"><value>Left click</value></data>
+  <data name="HelpClipboardBody" xml:space="preserve"><value>Read (up to 32768 chars), write (0 to 8192 UTF-16 chars) or clear the isolated child desktop clipboard without affecting the parent desktop. Omit text to read, pass text or --stdin to write, or --clear to empty.</value></data>
+  <data name="HelpClipboardTitle" xml:space="preserve"><value>Read or write child clipboard</value></data>
   <data name="HelpColors" xml:space="preserve"><value>RRGGBB has six hexadecimal digits without #. TOLERANCE is the maximum absolute difference per channel, 0 to 255, default 0.</value></data>
-  <data name="HelpCoordinates" xml:space="preserve"><value>Use the physical pixels of the original PNG. Origin (0,0) is the top left. 0 ≤ X &lt; width, 0 ≤ Y &lt; height.</value></data>
+  <data name="HelpComputerBody" xml:space="preserve"><value>Unified action interface compatible with OpenAI, Anthropic and Gemini computer-use schemas (screenshot, zoom, cursor_position, click, left_click, double_click, triple_click, right_click, middle_click, move, mouse_move, hover, left_mouse_down, left_mouse_up, drag, left_click_drag, scroll, type, keypress, key, hold_key, key_down, key_up, wait). For zoom, region is [x1,y1,x2,y2] (for screenshot, [x,y,width,height]). CLI flags: --x, --y, --end-x, --end-y, --button, --count, --modifiers, --direction, --amount, --dx, --dy, --text, --keys, --duration, --region, --max-width, --max-height, --out, --overwrite, --norm1000, --coord-space. JSON also supports coordinate, start_coordinate, path and actions[] (1..16 steps, optional screenshot/observe).</value></data>
+  <data name="HelpComputerTitle" xml:space="preserve"><value>Unified computer-use action</value></data>
+  <data name="HelpCoordinates" xml:space="preserve"><value>Coordinates default to physical pixels of the desktop with (0,0) at top left (0 &lt;= X &lt; width, 0 &lt;= Y &lt; height). Add --norm1000 or --coord-space norm1000 (JSON coordSpace="norm1000") to use a 0..1000 normalized grid.</value></data>
   <data name="HelpDisableBody" xml:space="preserve"><value>Administrator required. Make sure no users still need the feature. Does not sign out sessions automatically.</value></data>
   <data name="HelpDisableTitle" xml:space="preserve"><value>Disable Windows child sessions</value></data>
-  <data name="HelpDoubleBody" xml:space="preserve"><value>Send two quick left clicks at the same location.</value></data>
+  <data name="HelpDoubleBody" xml:space="preserve"><value>Send two quick left clicks at the same location. Supports optional --modifiers Ctrl+Shift.</value></data>
+  <data name="HelpDoubleIdBody" xml:space="preserve"><value>Double-click a verified UI Automation element ID from the latest tree, find or observe.</value></data>
+  <data name="HelpDoubleIdTitle" xml:space="preserve"><value>Double-click a verified element</value></data>
   <data name="HelpDoubleTitle" xml:space="preserve"><value>Double-click</value></data>
-  <data name="HelpDragBody" xml:space="preserve"><value>Hold left, move in 16 steps to the end and release. Both endpoints must be on screen.</value></data>
+  <data name="HelpDragBody" xml:space="preserve"><value>Hold left (or --button right|middle), move in steps to the end and release. Both endpoints must be on screen. JSON attach/MCP also accepts a multi-point path array of x/y objects.</value></data>
   <data name="HelpDragTitle" xml:space="preserve"><value>Drag with left button</value></data>
   <data name="HelpEnableBody" xml:space="preserve"><value>Administrator required for setup. Windows may prompt for authentication until next sign-in.</value></data>
   <data name="HelpEnableTitle" xml:space="preserve"><value>Enable Windows child sessions</value></data>
   <data name="HelpExamples" xml:space="preserve"><value>Examples</value></data>
   <data name="HelpExitCodes" xml:space="preserve"><value>Redirected output uses UTF-8 JSON. Exit 0 on success, 1 for local errors on stderr, 2 for rejected single requests on stdout. Streams report each result via ok. Verify the effect before repeating an action.</value></data>
-  <data name="HelpFindBody" xml:space="preserve"><value>Case-insensitive substring match on UIA names. Defaults to the active window. Add desktop to search all. Check role and name for ambiguity.</value></data>
-  <data name="HelpFindColorBody" xml:space="preserve"><value>Search the full screen or supply tolerance followed by the top left, width and height in pixels. The region must fit on screen. Results include count, bounds [left,top,right,bottom) and the matching pixel nearest their center. No matches returns count=0 and null coordinates. Multiple objects can share a color. Check the PNG before clicking.</value></data>
+  <data name="HelpFindBody" xml:space="preserve"><value>Case-insensitive substring match on UIA names. Defaults to the active window. Add desktop or --desktop to search all. Supports --role ROLE and --max-nodes N (1..1000). Check role and name for ambiguity.</value></data>
+  <data name="HelpFindColorBody" xml:space="preserve"><value>Search the full screen or a region via positional tolerance + X Y WIDTH HEIGHT or named flags --tolerance N and --region X,Y,W,H. The region must fit on screen. Results include count, bounds [left,top,right,bottom) and the matching pixel nearest their center. No matches returns count=0 and null coordinates.</value></data>
   <data name="HelpFindColorTitle" xml:space="preserve"><value>Locate a color in the screen or a region</value></data>
   <data name="HelpFindTitle" xml:space="preserve"><value>Find elements by name</value></data>
   <data name="HelpFocusBody" xml:space="preserve"><value>Use a decimal hwnd from windows. Restores minimized windows. Returns an error if Windows prevents foreground activation.</value></data>
+  <data name="HelpFocusIdBody" xml:space="preserve"><value>Move keyboard focus to a verified UI Automation element ID from the latest tree, find or observe.</value></data>
+  <data name="HelpFocusIdTitle" xml:space="preserve"><value>Focus a verified element</value></data>
   <data name="HelpFocusTitle" xml:space="preserve"><value>Activate a window</value></data>
   <data name="HelpFullscreen" xml:space="preserve"><value>For a canvas or game, try screenshot, find-color and wait-pixel, then move-by or scan. Prefer borderless fullscreen. Exclusive rendering, protected surfaces or raw input can limit capture or input. Verify the effect on screen.</value></data>
   <data name="HelpGuards" xml:space="preserve"><value>Connect in Agent Desktop first. Optional trailing --session and --pid check the child ID and foreground PID from info. Use either SESSION or --session. On mismatch, inspect again. For input_restricted use the preview or an already elevated console.</value></data>
+  <data name="HelpHScrollBody" xml:space="preserve"><value>Move to X Y, then scroll horizontally. Positive right, negative left. 120 per notch, absolute range 1 to 12000.</value></data>
+  <data name="HelpHScrollTitle" xml:space="preserve"><value>Scroll horizontally</value></data>
   <data name="HelpHoldBody" xml:space="preserve"><value>Send virtual keys in order, wait 1 to 10000 ms, then release in reverse order. The foreground PID is monitored. Do not include keys already held. Use keydown and keyup to interleave other actions.</value></data>
   <data name="HelpHoldTitle" xml:space="preserve"><value>Hold keys for a duration</value></data>
   <data name="HelpHotkeyBody" xml:space="preserve"><value>Alias for key. Up to eight keys per chord. Use separate calls for consecutive chords.</value></data>
   <data name="HelpHotkeyTitle" xml:space="preserve"><value>Send a shortcut</value></data>
   <data name="HelpIndex" xml:space="preserve"><value>Commands    Get help</value></data>
+  <data name="HelpIndexFooter" xml:space="preserve"><value>Start: connect the child desktop in DesktopManager, then inspect with info or observe. Run AgentDesktop &lt;command&gt; --help for options, AgentDesktop schema [command] for machine-readable JSON specs, AgentDesktop attach --help for the JSON Lines stream protocol, or AgentDesktop mcp --help to run/install the built-in MCP server.</value></data>
   <data name="HelpInfoBody" xml:space="preserve"><value>Returns session, width, height, mouseX/Y, foreground pid, process, window class and bounds. Verify focus before typing and recheck size after resizing. workerElevated and foregroundElevated indicate administrator status. A null foregroundElevated means the token is inaccessible. The CLI uses the terminal’s current permission level. inputRestricted means this window limits input.</value></data>
   <data name="HelpInfoTitle" xml:space="preserve"><value>Screen dimensions and foreground app</value></data>
-  <data name="HelpInspectBody" xml:space="preserve"><value>Returns name, role, PID, enabled and bounds of the element under the given pixel without clicking or moving.</value></data>
+  <data name="HelpInspectBody" xml:space="preserve"><value>Returns name, role, automationId, PID, enabled, focused, value (passwords omitted), checked, selected and bounds of the element under the given pixel without clicking or moving.</value></data>
   <data name="HelpInspectTitle" xml:space="preserve"><value>Inspect a point</value></data>
-  <data name="HelpJson" xml:space="preserve"><value>Send UTF-8 JSON Lines. Read ready, then send one request per line (up to 65536 characters). Check ok on every reply. On false inspect error and code if present. Optional integer session and pid guard the child ID and foreground PID. Screenshots return base64 png in place of file. Finish held input before EOF. Use schema COMMAND for typed parameters.</value></data>
+  <data name="HelpJson" xml:space="preserve"><value>Send UTF-8 JSON Lines. Read ready, then send one request per line (up to 65536 characters). Check ok on every reply. On false inspect error and code if present. Optional integer session and pid guard the child ID and foreground PID; optional coordSpace="norm1000" switches to 0..1000 coordinates. Key ops accept keys (string or string[]) or legacy name; wait/hold ops accept duration or timeout. Also supports op="batch" and op="computer". Screenshots return base64 png in place of file. Finish held input before EOF. Use schema COMMAND for typed parameters.</value></data>
   <data name="HelpKeyBody" xml:space="preserve"><value>Press in order, release in reverse. Use plus signs or spaces. Each call sends one chord.</value></data>
   <data name="HelpKeyNames" xml:space="preserve"><value>Use 1 to 8 Windows Forms Keys names separated by +. Common names include</value></data>
   <data name="HelpKeyTitle" xml:space="preserve"><value>Tap a key or chord</value></data>
@@ -134,25 +155,31 @@
   <data name="HelpKeydownTitle" xml:space="preserve"><value>Hold one or more keys</value></data>
   <data name="HelpKeyupBody" xml:space="preserve"><value>Release in reverse order. Use the same key names as keydown.</value></data>
   <data name="HelpKeyupTitle" xml:space="preserve"><value>Release held keys</value></data>
-  <data name="HelpLiftBody" xml:space="preserve"><value>Move to the target and release left or right. Pair with press.</value></data>
+  <data name="HelpLiftBody" xml:space="preserve"><value>Move to the target and release left, right or middle. Pair with press.</value></data>
   <data name="HelpLiftTitle" xml:space="preserve"><value>Release a mouse button</value></data>
   <data name="HelpLogoffBody" xml:space="preserve"><value>Only accepts the ID of your disconnected child. Closes its apps and can discard unsaved data. Use only on explicit request.</value></data>
   <data name="HelpLogoffTitle" xml:space="preserve"><value>Sign out a disconnected child</value></data>
+  <data name="HelpMcpBody" xml:space="preserve"><value>Without a subcommand, runs a zero-dependency Model Context Protocol (MCP) server over stdio and returns screenshots as native MCP image blocks (add --norm1000 or --coord-space norm1000 for 0..1000 coordinates). Connects per tool call so CLI commands can interleave while the worker stays alive. Exposes 15 tools: desktop_computer, desktop_info, desktop_screenshot, desktop_observe, desktop_tree, desktop_control, desktop_click, desktop_drag, desktop_scroll, desktop_keyboard, desktop_batch, desktop_run, desktop_windows, desktop_clipboard, desktop_pixel. Use mcp install [auto|codex|claude-code|claude-desktop|cursor|vscode|all] [--norm1000|--coord-space pixel|norm1000] [--workspace DIR] to write client configs, mcp uninstall to remove them, or mcp config to print snippets without editing files.</value></data>
+  <data name="HelpMcpTitle" xml:space="preserve"><value>Run or configure stdio MCP server</value></data>
+  <data name="HelpMiddleBody" xml:space="preserve"><value>Move to a point and send middle button click. Supports optional --modifiers Ctrl+Shift.</value></data>
+  <data name="HelpMiddleTitle" xml:space="preserve"><value>Middle click</value></data>
   <data name="HelpMoveBody" xml:space="preserve"><value>Move without clicking. Allow hover UI to settle, then capture a screenshot.</value></data>
   <data name="HelpMoveByBody" xml:space="preserve"><value>DX and DY are relative Windows motion units from -32767 to 32767. Positive moves right or down. Acceleration, edge clipping and pointer locks affect the observed mouseX and mouseY. Use move for exact pixels.</value></data>
   <data name="HelpMoveByTitle" xml:space="preserve"><value>Move the pointer by a relative offset</value></data>
   <data name="HelpMoveTitle" xml:space="preserve"><value>Move and hover</value></data>
-  <data name="HelpNodes" xml:space="preserve"><value>nodes include index, parent, role, name, enabled and bounds [left,top,right,bottom), excluding right/bottom. Non-null id,x,y mark hit-tested candidates. A new tree, reconnect or successful click-id invalidates old IDs. truncated indicates a scan limit.</value></data>
-  <data name="HelpObserveBody" xml:space="preserve"><value>Save the original screen PNG to a new path and inspect the focused window. desktop includes all windows. The two observations are sequential, so inspect again after changes.</value></data>
+  <data name="HelpNodes" xml:space="preserve"><value>nodes include index, parent, role, name, automationId, enabled, focused, value, checked, selected and bounds [left,top,right,bottom). Non-null id,x,y mark hit-tested candidates. A new tree, find, observe or reconnect replaces IDs. truncated indicates a scan limit.</value></data>
+  <data name="HelpObserveBody" xml:space="preserve"><value>Save the screen PNG to a new path (or pass --overwrite) and inspect the focused window. Add desktop or --desktop for all windows. Supports --role ROLE, --max-nodes N (1..1000), --region X,Y,W,H, --max-width N and --max-height N. The two observations are sequential, so inspect again after changes.</value></data>
   <data name="HelpObserveTitle" xml:space="preserve"><value>Capture PNG and UI tree</value></data>
   <data name="HelpPixelBody" xml:space="preserve"><value>Sample one point without encoding the entire screen. Returns rgb as six uppercase hex digits.</value></data>
   <data name="HelpPixelTitle" xml:space="preserve"><value>Read one physical pixel</value></data>
-  <data name="HelpPressBody" xml:space="preserve"><value>BUTTON is left or right. Holds the button across commands. Use move, then lift. Use release after a failed gesture.</value></data>
+  <data name="HelpPressBody" xml:space="preserve"><value>BUTTON is left, right or middle. Holds the button across commands. Use move, then lift. Use release after a failed gesture.</value></data>
   <data name="HelpPressTitle" xml:space="preserve"><value>Hold a mouse button</value></data>
   <data name="HelpReleaseBody" xml:space="preserve"><value>Release currently pressed child keyboard keys and mouse buttons, including tracked holds. Returns released virtual key codes. Does not change lock toggles.</value></data>
   <data name="HelpReleaseTitle" xml:space="preserve"><value>Release all keys and buttons</value></data>
   <data name="HelpReturns" xml:space="preserve"><value>Success fields include {0}.</value></data>
-  <data name="HelpRightBody" xml:space="preserve"><value>Send a right click. Inspect the context menu with tree desktop.</value></data>
+  <data name="HelpRightBody" xml:space="preserve"><value>Send a right click. Supports optional --modifiers Ctrl+Shift. Inspect the context menu with tree desktop.</value></data>
+  <data name="HelpRightIdBody" xml:space="preserve"><value>Right-click a verified UI Automation element ID from the latest tree, find or observe.</value></data>
+  <data name="HelpRightIdTitle" xml:space="preserve"><value>Right-click a verified element</value></data>
   <data name="HelpRightTitle" xml:space="preserve"><value>Right click</value></data>
   <data name="HelpRunBody" xml:space="preserve"><value>Connect in Agent Desktop first. Specify an .exe name (extension optional) or absolute path. Names are resolved on the child desktop using the system and Windows directories, App Paths and PATH. The working directory is the user profile. Pass arguments separately and quote spaces. Give URLs and files to the program as arguments. There is no shell expansion.&#10;Before --, optional --session ID and --pid PID check the child and current foreground process from info. Everything after -- goes to the program, including literal --pid and --session. For attach use program and an optional args array of strings. Avoid secrets on the command line.</value></data>
   <data name="HelpRunResult" xml:space="preserve"><value>Runs with the same privileges as the calling terminal. Returns the initial pid and process name immediately. The window may appear later or an existing instance may take over. Verify with wait PROCESS (without .exe), windows or info before typing. Errors include program_not_found, elevation_required and launch_failed.</value></data>
@@ -161,38 +188,54 @@
   <data name="HelpScanTitle" xml:space="preserve"><value>Hold keys using keyboard scan codes</value></data>
   <data name="HelpSchemaBody" xml:space="preserve"><value>Works offline. Omit COMMAND for all commands. Each entry has usage, details, examples, returns and desktop parameters. requests holds matching attach objects, null for local commands. file stays local. Both session and pid are optional integer guards on desktop requests.</value></data>
   <data name="HelpSchemaTitle" xml:space="preserve"><value>Export machine-readable command help</value></data>
-  <data name="HelpScreenshotBody" xml:space="preserve"><value>Provide an unused filename. Captures a full-size lossless PNG without scaling, labels or cursor. Returns file, width, height and session.</value></data>
+  <data name="HelpScreenshotBody" xml:space="preserve"><value>Provide a filename (add --overwrite to replace an existing file). Optional --region X,Y,W,H crops and --max-width/--max-height downscales proportionally. Returns file, width, height, imageWidth, imageHeight, region and session.</value></data>
   <data name="HelpScreenshotTitle" xml:space="preserve"><value>Save a native PNG</value></data>
-  <data name="HelpScrollBody" xml:space="preserve"><value>Move to X Y, then scroll. Positive up, negative down. 120 per notch, absolute range 1 to 12000.</value></data>
+  <data name="HelpScrollBody" xml:space="preserve"><value>Move to X Y, then scroll. Positive up, negative down (120 per notch, -12000..12000). Also supports --direction up|down|left|right --amount N or --dx/--dy.</value></data>
   <data name="HelpScrollTitle" xml:space="preserve"><value>Scroll vertically</value></data>
   <data name="HelpServeBody" xml:space="preserve"><value>Run without a connected GUI. --resume permits a disconnected child. --ask-once prompts locally and permits reconnect requests. EOF disconnects the session.</value></data>
   <data name="HelpServeTitle" xml:space="preserve"><value>Run standalone broker</value></data>
+  <data name="HelpSleepBody" xml:space="preserve"><value>Wait 0 to 10000 ms while monitoring optional --pid guard.</value></data>
+  <data name="HelpSleepTitle" xml:space="preserve"><value>Wait for a duration</value></data>
   <data name="HelpStatusBody" xml:space="preserve"><value>Works without the manager. child=-1 means no child. childState=0 active, 4 disconnected. IDs can change after sign-out.</value></data>
   <data name="HelpStatusTitle" xml:space="preserve"><value>Read child session status</value></data>
-  <data name="HelpTextBody" xml:space="preserve"><value>Type 1 to 4096 UTF-16 units without an IME or the clipboard. Verify focus first. Quote spaces. Use text -- --help to enter literal --help. Use key Return for Enter. Avoid command-line secrets.</value></data>
+  <data name="HelpTextBody" xml:space="preserve"><value>Type 1 to 4096 UTF-16 units without an IME or the clipboard. Supports --stdin to read from standard input. Verify focus first. Use text -- --help to enter literal --help. Avoid command-line secrets.</value></data>
   <data name="HelpTextTitle" xml:space="preserve"><value>Type Unicode text</value></data>
-  <data name="HelpTreeBody" xml:space="preserve"><value>Inspect the foreground window. desktop includes popup menus, taskbar and other windows. index and parent encode hierarchy. Use screenshots for custom UI.</value></data>
+  <data name="HelpTreeBody" xml:space="preserve"><value>Inspect the foreground window. Add desktop or --desktop for popup menus, taskbar and other windows. Supports --role ROLE and --max-nodes N (1..1000). index and parent encode hierarchy. Use screenshots for custom UI.</value></data>
   <data name="HelpTreeTitle" xml:space="preserve"><value>List UI Automation nodes</value></data>
-  <data name="HelpWaitBody" xml:space="preserve"><value>Process name without .exe. Timeout in milliseconds, default 3000, range 0 to 10000. Blocks other requests during the wait.</value></data>
-  <data name="HelpWaitPixelBody" xml:space="preserve"><value>Sample now and about every 40 ms. Set tolerance before MS. MS defaults to 3000, range 0 to 10000. A timeout returns ok=false, code=timeout, last rgb and elapsedMs. Requests on this channel wait in order.</value></data>
+  <data name="HelpTripleBody" xml:space="preserve"><value>Send three quick left clicks at the same location to select a line or paragraph. Supports optional --modifiers Ctrl+Shift.</value></data>
+  <data name="HelpTripleTitle" xml:space="preserve"><value>Triple-click</value></data>
+  <data name="HelpTypeBody" xml:space="preserve"><value>Alias for text. Type 1 to 4096 UTF-16 units without an IME or the clipboard. Supports --stdin.</value></data>
+  <data name="HelpTypeIdBody" xml:space="preserve"><value>Click a verified UI Automation element ID and type Unicode text. Add --clear to select all and clear first, or --stdin to read text from standard input.</value></data>
+  <data name="HelpTypeIdTitle" xml:space="preserve"><value>Type into a verified element</value></data>
+  <data name="HelpTypeTitle" xml:space="preserve"><value>Type Unicode text</value></data>
+  <data name="HelpWaitBody" xml:space="preserve"><value>Process name without .exe. Timeout in milliseconds via MS or --timeout MS (0..10000, default 3000). Blocks other requests during the wait.</value></data>
+  <data name="HelpWaitPixelBody" xml:space="preserve"><value>Sample now and about every 40 ms. Set tolerance before MS, or use --tolerance N and --timeout MS (0..10000, default 3000). A timeout returns ok=false, code=timeout, last rgb and elapsedMs. Requests on this channel wait in order.</value></data>
   <data name="HelpWaitPixelTitle" xml:space="preserve"><value>Wait for a pixel color</value></data>
   <data name="HelpWaitTitle" xml:space="preserve"><value>Wait for foreground process</value></data>
   <data name="HelpWindowsBody" xml:space="preserve"><value>List titled top-level windows in the child, including hwnd, PID, title, minimized and active flags.</value></data>
   <data name="HelpWindowsTitle" xml:space="preserve"><value>List application windows</value></data>
   <data name="HelpWire" xml:space="preserve"><value>JSON requests for attach or serve</value></data>
   <data name="HistoryAudio" xml:space="preserve"><value>Check audio</value></data>
+  <data name="HistoryBatch" xml:space="preserve"><value>Run batch ({0} actions)</value></data>
   <data name="HistoryCapture" xml:space="preserve"><value>Capture screen</value></data>
   <data name="HistoryClick" xml:space="preserve"><value>Click {0}</value></data>
   <data name="HistoryClickId" xml:space="preserve"><value>Click control {0}</value></data>
+  <data name="HistoryClipboardClear" xml:space="preserve"><value>Clear child clipboard</value></data>
+  <data name="HistoryClipboardRead" xml:space="preserve"><value>Read child clipboard</value></data>
+  <data name="HistoryClipboardWrite" xml:space="preserve"><value>Write child clipboard ({0} characters)</value></data>
+  <data name="HistoryComputer" xml:space="preserve"><value>Computer action {0}</value></data>
   <data name="HistoryDesktop" xml:space="preserve"><value>desktop</value></data>
   <data name="HistoryDouble" xml:space="preserve"><value>Double-click {0}</value></data>
+  <data name="HistoryDoubleId" xml:space="preserve"><value>Double-click control {0}</value></data>
   <data name="HistoryDown" xml:space="preserve"><value>Scroll down {0} at {1}</value></data>
   <data name="HistoryDrag" xml:space="preserve"><value>Drag {0} → {1}</value></data>
   <data name="HistoryFind" xml:space="preserve"><value>Find {0}</value></data>
   <data name="HistoryFindColor" xml:space="preserve"><value>Find color {0}</value></data>
   <data name="HistoryFocus" xml:space="preserve"><value>Focus window {0}</value></data>
+  <data name="HistoryFocusId" xml:space="preserve"><value>Focus control {0}</value></data>
   <data name="HistoryForeground" xml:space="preserve"><value>active window</value></data>
   <data name="HistoryHold" xml:space="preserve"><value>Hold {0} for {1} ms</value></data>
+  <data name="HistoryHorizontalScroll" xml:space="preserve"><value>Scroll horizontally {0} at {1}</value></data>
   <data name="HistoryInfo" xml:space="preserve"><value>Read desktop info</value></data>
   <data name="HistoryInspect" xml:space="preserve"><value>Inspect point {0}</value></data>
   <data name="HistoryKey" xml:space="preserve"><value>Press {0}</value></data>
@@ -200,6 +243,8 @@
   <data name="HistoryKeyUp" xml:space="preserve"><value>Release {0}</value></data>
   <data name="HistoryLeft" xml:space="preserve"><value>left</value></data>
   <data name="HistoryLift" xml:space="preserve"><value>Release {0} button at {1}</value></data>
+  <data name="HistoryMiddle" xml:space="preserve"><value>middle</value></data>
+  <data name="HistoryMiddleClick" xml:space="preserve"><value>Middle-click {0}</value></data>
   <data name="HistoryMove" xml:space="preserve"><value>Move mouse to {0}</value></data>
   <data name="HistoryMute" xml:space="preserve"><value>Mute</value></data>
   <data name="HistoryObserve" xml:space="preserve"><value>Capture and inspect {0}</value></data>
@@ -208,10 +253,15 @@
   <data name="HistoryRelative" xml:space="preserve"><value>Move mouse by {0}, {1}</value></data>
   <data name="HistoryRight" xml:space="preserve"><value>right</value></data>
   <data name="HistoryRightClick" xml:space="preserve"><value>Right-click {0}</value></data>
+  <data name="HistoryRightId" xml:space="preserve"><value>Right-click control {0}</value></data>
   <data name="HistoryRun" xml:space="preserve"><value>Start {0}</value></data>
   <data name="HistoryScan" xml:space="preserve"><value>Send {0} scan codes for {1} ms</value></data>
+  <data name="HistoryScrollDirection" xml:space="preserve"><value>Scroll {0} at {1}</value></data>
+  <data name="HistorySleep" xml:space="preserve"><value>Sleep {0} ms</value></data>
   <data name="HistoryText" xml:space="preserve"><value>Type text ({0} characters)</value></data>
   <data name="HistoryTree" xml:space="preserve"><value>Inspect {0}</value></data>
+  <data name="HistoryTriple" xml:space="preserve"><value>Triple-click {0}</value></data>
+  <data name="HistoryTypeId" xml:space="preserve"><value>Type into control {0} ({1} characters)</value></data>
   <data name="HistoryUnmute" xml:space="preserve"><value>Unmute</value></data>
   <data name="HistoryUp" xml:space="preserve"><value>Scroll up {0} at {1}</value></data>
   <data name="HistoryWait" xml:space="preserve"><value>Wait for {0}</value></data>
@@ -223,6 +273,7 @@
   <data name="InvalidResponse" xml:space="preserve"><value>Invalid response</value></data>
   <data name="KeyboardHint" xml:space="preserve"><value>Keyboard input is directed to the child desktop.</value></data>
   <data name="LoginCanceled" xml:space="preserve"><value>Sign-in canceled.</value></data>
+  <data name="McpNoClientsDetected" xml:space="preserve"><value>No existing MCP client directories were found. Specify a client explicitly, for example: AgentDesktop mcp install codex</value></data>
   <data name="Mute" xml:space="preserve"><value>Mute desktop</value></data>
   <data name="NoFrame" xml:space="preserve"><value>No frame</value></data>
   <data name="Occupied" xml:space="preserve"><value>Desktop in use by another process</value></data>

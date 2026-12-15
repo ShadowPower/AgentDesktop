@@ -7,12 +7,17 @@ using System.Text.RegularExpressions;
 internal static class Help
 {
     // Parse documentation examples through the CLI itself. Example arguments
-    // use plain words or double-quoted strings without embedded quotes.
+    // use plain words, double-quoted strings, or single-quoted JSON strings.
     private static object Request(string example)
     {
         string file;
-        string[] args = Regex.Matches(example, "\"[^\"]*\"|\\S+").Cast<Match>()
-            .Select(m => m.Value.Trim('"')).ToArray();
+        string[] args = Regex.Matches(example, "\"[^\"]*\"|'[^']*'|\\S+").Cast<Match>()
+            .Select(m => {
+                string v = m.Value;
+                if (v.Length >= 2 && ((v[0] == '"' && v[v.Length - 1] == '"') || (v[0] == '\'' && v[v.Length - 1] == '\'')))
+                    return v.Substring(1, v.Length - 2);
+                return v;
+            }).ToArray();
         return Commands.Parse(args, out file);
     }
 
@@ -27,12 +32,12 @@ internal static class Help
     {
         string op = page.Operation;
         yield return page.Body;
-        if (page.Parameters.Any(p => p.field == "x") || op == "info" || op == "observe" || op == "screenshot")
+        if (page.Parameters.Any(p => p.field == "x") || op == "info" || op == "observe" || op == "screenshot" || op == "computer" || op == "batch")
             yield return Strings.HelpCoordinates;
-        if (page.Parameters.Any(p => p.token == "KEY[+KEY...]"))
+        if (page.Parameters.Any(p => p.token == "KEY[+KEY...]") || op == "click" || op == "double" || op == "triple" || op == "right" || op == "middle" || op == "computer")
             yield return Strings.HelpKeyNames +
-                " Ctrl Shift Alt Win Esc Backspace Enter Tab Space Delete F1..F24 A..Z 0..9 Left Right Up Down Home End PageUp PageDown Plus Minus.";
-        if (op == "find" || op == "tree" || op == "observe" || op == "click-id")
+                " Ctrl Shift Alt Win Esc Backspace Enter Tab Space Delete F1..F24 A..Z 0..9 Left Right Up Down Home End PageUp PageDown Plus Minus (Web/X11 aliases: ArrowDown, Page_Down, Control_L, Super, Comma, Period, Slash).";
+        if (op == "find" || op == "tree" || op == "observe" || op == "click-id" || op == "double-id" || op == "right-id" || op == "focus-id" || op == "type-id")
             yield return Strings.HelpNodes;
         if (op == "pixel" || op == "find-color" || op == "wait-pixel")
             yield return Strings.HelpColors;
@@ -71,12 +76,15 @@ internal static class Help
             topic = args.Length > 1 ? args[1] : "";
         }
         else if (args.Length == 2 && (args[1] == "--help" || args[1] == "-h")) topic = args[0];
+        else if (args.Length == 3 && args[0] == "mcp" && (args[2] == "--help" || args[2] == "-h")) topic = "mcp";
         else return false;
         if (topic.Length == 0)
         {
             output.WriteLine(Strings.HelpIndex + "    AgentDesktop <command> --help    /    AgentDesktop help <command>");
             output.WriteLine();
             foreach (var page in Catalog.All.Values) output.WriteLine("  " + page.Command.PadRight(14) + page.Title);
+            output.WriteLine();
+            output.WriteLine(Strings.HelpIndexFooter);
             return true;
         }
         Page match = Catalog.Lookup(topic);
